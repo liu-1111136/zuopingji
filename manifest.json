@@ -1,0 +1,1048 @@
+{
+ "shihao": {
+  "name": "世豪02.026",
+  "images": [
+   {
+    "file": "assets/p/shihao-1.jpg",
+    "src": "世豪02.026\\0.jpg",
+    "w": 1600,
+    "h": 819
+   },
+   {
+    "file": "assets/p/shihao-2.jpg",
+    "src": "世豪02.026\\1l走廊.jpg",
+    "w": 1568,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/shihao-3.jpg",
+    "src": "世豪02.026\\4fqt.jpg",
+    "w": 1600,
+    "h": 905
+   },
+   {
+    "file": "assets/p/shihao-4.jpg",
+    "src": "世豪02.026\\4fzl.jpg",
+    "w": 1600,
+    "h": 1429
+   },
+   {
+    "file": "assets/p/shihao-5.jpg",
+    "src": "世豪02.026\\csj.jpg",
+    "w": 1600,
+    "h": 649
+   },
+   {
+    "file": "assets/p/shihao-6.jpg",
+    "src": "世豪02.026\\ct.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/shihao-7.jpg",
+    "src": "世豪02.026\\dt1.jpg",
+    "w": 1600,
+    "h": 820
+   },
+   {
+    "file": "assets/p/shihao-8.jpg",
+    "src": "世豪02.026\\dt2.jpg",
+    "w": 1600,
+    "h": 1360
+   },
+   {
+    "file": "assets/p/shihao-9.jpg",
+    "src": "世豪02.026\\dt3.jpg",
+    "w": 1600,
+    "h": 1467
+   },
+   {
+    "file": "assets/p/shihao-10.jpg",
+    "src": "世豪02.026\\hys1.jpg",
+    "w": 1600,
+    "h": 657
+   },
+   {
+    "file": "assets/p/shihao-11.jpg",
+    "src": "世豪02.026\\hys2.jpg",
+    "w": 1600,
+    "h": 594
+   },
+   {
+    "file": "assets/p/shihao-12.jpg",
+    "src": "世豪02.026\\jds.jpg",
+    "w": 1600,
+    "h": 893
+   },
+   {
+    "file": "assets/p/shihao-13.jpg",
+    "src": "世豪02.026\\jls.jpg",
+    "w": 1600,
+    "h": 829
+   },
+   {
+    "file": "assets/p/shihao-14.jpg",
+    "src": "世豪02.026\\kfbg1.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/shihao-15.jpg",
+    "src": "世豪02.026\\kfbg2.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/shihao-16.jpg",
+    "src": "世豪02.026\\shy1.jpg",
+    "w": 1600,
+    "h": 819
+   },
+   {
+    "file": "assets/p/shihao-17.jpg",
+    "src": "世豪02.026\\shy2.jpg",
+    "w": 1600,
+    "h": 788
+   },
+   {
+    "file": "assets/p/shihao-18.jpg",
+    "src": "世豪02.026\\shy3.jpg",
+    "w": 1600,
+    "h": 964
+   },
+   {
+    "file": "assets/p/shihao-19.jpg",
+    "src": "世豪02.026\\xbgs.jpg",
+    "w": 1600,
+    "h": 1283
+   },
+   {
+    "file": "assets/p/shihao-20.jpg",
+    "src": "世豪02.026\\xhys.jpg",
+    "w": 1600,
+    "h": 578
+   },
+   {
+    "file": "assets/p/shihao-21.jpg",
+    "src": "世豪02.026\\ysl.jpg",
+    "w": 1600,
+    "h": 686
+   },
+   {
+    "file": "assets/p/shihao-22.jpg",
+    "src": "世豪02.026\\zl1.jpg",
+    "w": 1600,
+    "h": 407
+   },
+   {
+    "file": "assets/p/shihao-23.jpg",
+    "src": "世豪02.026\\zl2.jpg",
+    "w": 1600,
+    "h": 378
+   },
+   {
+    "file": "assets/p/shihao-24.jpg",
+    "src": "世豪02.026\\zt1.jpg",
+    "w": 1600,
+    "h": 700
+   },
+   {
+    "file": "assets/p/shihao-25.jpg",
+    "src": "世豪02.026\\zt2.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/shihao-26.jpg",
+    "src": "世豪02.026\\卫生间 (3).jpg",
+    "w": 1361,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/shihao-27.jpg",
+    "src": "世豪02.026\\微信图片_20251223171857_792_45.jpg",
+    "w": 1600,
+    "h": 705
+   },
+   {
+    "file": "assets/p/shihao-28.jpg",
+    "src": "世豪02.026\\董事长1.jpg",
+    "w": 1600,
+    "h": 438
+   },
+   {
+    "file": "assets/p/shihao-29.jpg",
+    "src": "世豪02.026\\门头.jpg",
+    "w": 1600,
+    "h": 1043
+   }
+  ]
+ },
+ "dongbei": {
+  "name": "东北菜馆",
+  "images": [
+   {
+    "file": "assets/p/dongbei-1.jpg",
+    "src": "东北菜馆\\1.jpg",
+    "w": 1600,
+    "h": 788
+   },
+   {
+    "file": "assets/p/dongbei-2.jpg",
+    "src": "东北菜馆\\2.jpg",
+    "w": 1600,
+    "h": 1019
+   },
+   {
+    "file": "assets/p/dongbei-3.jpg",
+    "src": "东北菜馆\\3.jpg",
+    "w": 1600,
+    "h": 916
+   },
+   {
+    "file": "assets/p/dongbei-4.jpg",
+    "src": "东北菜馆\\4.jpg",
+    "w": 1600,
+    "h": 684
+   },
+   {
+    "file": "assets/p/dongbei-5.jpg",
+    "src": "东北菜馆\\5.jpg",
+    "w": 1600,
+    "h": 610
+   }
+  ]
+ },
+ "zhongjian": {
+  "name": "中建",
+  "images": [
+   {
+    "file": "assets/p/zhongjian-1.jpg",
+    "src": "中建\\1.jpg",
+    "w": 1600,
+    "h": 862
+   },
+   {
+    "file": "assets/p/zhongjian-2.jpg",
+    "src": "中建\\2.jpg",
+    "w": 1600,
+    "h": 862
+   },
+   {
+    "file": "assets/p/zhongjian-3.jpg",
+    "src": "中建\\3.jpg",
+    "w": 1600,
+    "h": 770
+   },
+   {
+    "file": "assets/p/zhongjian-4.jpg",
+    "src": "中建\\4.jpg",
+    "w": 1600,
+    "h": 1212
+   },
+   {
+    "file": "assets/p/zhongjian-5.jpg",
+    "src": "中建\\5.jpg",
+    "w": 1600,
+    "h": 905
+   },
+   {
+    "file": "assets/p/zhongjian-6.jpg",
+    "src": "中建\\6.jpg",
+    "w": 1600,
+    "h": 716
+   }
+  ]
+ },
+ "jianshen": {
+  "name": "健身房",
+  "images": [
+   {
+    "file": "assets/p/jianshen-1.jpg",
+    "src": "健身房\\1.jpg",
+    "w": 1600,
+    "h": 413
+   },
+   {
+    "file": "assets/p/jianshen-2.jpg",
+    "src": "健身房\\2.jpg",
+    "w": 1600,
+    "h": 413
+   },
+   {
+    "file": "assets/p/jianshen-3.jpg",
+    "src": "健身房\\3.jpg",
+    "w": 1600,
+    "h": 948
+   },
+   {
+    "file": "assets/p/jianshen-4.jpg",
+    "src": "健身房\\4.jpg",
+    "w": 1600,
+    "h": 413
+   },
+   {
+    "file": "assets/p/jianshen-5.jpg",
+    "src": "健身房\\5.jpg",
+    "w": 1600,
+    "h": 413
+   }
+  ]
+ },
+ "huachuang": {
+  "name": "华创天盛",
+  "images": [
+   {
+    "file": "assets/p/huachuang-1.jpg",
+    "src": "华创天盛\\1.jpg",
+    "w": 1600,
+    "h": 245
+   },
+   {
+    "file": "assets/p/huachuang-2.jpg",
+    "src": "华创天盛\\2.jpg",
+    "w": 1590,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/huachuang-3.jpg",
+    "src": "华创天盛\\3.jpg",
+    "w": 1600,
+    "h": 1462
+   },
+   {
+    "file": "assets/p/huachuang-4.jpg",
+    "src": "华创天盛\\ee98ea56aa43ad7d8c044aa9c5a1926.jpg",
+    "w": 1590,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/huachuang-5.jpg",
+    "src": "华创天盛\\微信图片_20250526164035.jpg",
+    "w": 1600,
+    "h": 245
+   },
+   {
+    "file": "assets/p/huachuang-6.jpg",
+    "src": "华创天盛\\微信图片_20250526164041.jpg",
+    "w": 1600,
+    "h": 1462
+   }
+  ]
+ },
+ "taiqiu": {
+  "name": "台球厅",
+  "images": [
+   {
+    "file": "assets/p/taiqiu-1.jpg",
+    "src": "台球厅\\1.jpg",
+    "w": 1600,
+    "h": 1284
+   },
+   {
+    "file": "assets/p/taiqiu-2.jpg",
+    "src": "台球厅\\2.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/taiqiu-3.jpg",
+    "src": "台球厅\\3.jpg",
+    "w": 1600,
+    "h": 998
+   },
+   {
+    "file": "assets/p/taiqiu-4.jpg",
+    "src": "台球厅\\4.jpg",
+    "w": 1600,
+    "h": 800
+   },
+   {
+    "file": "assets/p/taiqiu-5.jpg",
+    "src": "台球厅\\5.jpg",
+    "w": 1600,
+    "h": 800
+   }
+  ]
+ },
+ "baokemeng": {
+  "name": "宝可梦",
+  "images": [
+   {
+    "file": "assets/p/baokemeng-1.jpg",
+    "src": "宝可梦\\1.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/baokemeng-2.jpg",
+    "src": "宝可梦\\2.jpg",
+    "w": 1600,
+    "h": 745
+   },
+   {
+    "file": "assets/p/baokemeng-3.jpg",
+    "src": "宝可梦\\3.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/baokemeng-4.jpg",
+    "src": "宝可梦\\4.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/baokemeng-5.jpg",
+    "src": "宝可梦\\5.jpg",
+    "w": 1600,
+    "h": 421
+   }
+  ]
+ },
+ "shanye": {
+  "name": "山野优选",
+  "images": [
+   {
+    "file": "assets/p/shanye-1.jpg",
+    "src": "山野优选\\1.jpg",
+    "w": 1323,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/shanye-2.jpg",
+    "src": "山野优选\\2.jpg",
+    "w": 1600,
+    "h": 651
+   },
+   {
+    "file": "assets/p/shanye-3.jpg",
+    "src": "山野优选\\3.jpg",
+    "w": 1600,
+    "h": 1143
+   },
+   {
+    "file": "assets/p/shanye-4.jpg",
+    "src": "山野优选\\4.jpg",
+    "w": 1600,
+    "h": 1047
+   }
+  ]
+ },
+ "lvshi": {
+  "name": "律师事务所",
+  "images": [
+   {
+    "file": "assets/p/lvshi-1.jpg",
+    "src": "律师事务所\\1.jpg",
+    "w": 1600,
+    "h": 350
+   },
+   {
+    "file": "assets/p/lvshi-2.jpg",
+    "src": "律师事务所\\2.jpg",
+    "w": 1600,
+    "h": 361
+   },
+   {
+    "file": "assets/p/lvshi-3.jpg",
+    "src": "律师事务所\\3.jpg",
+    "w": 1600,
+    "h": 1058
+   },
+   {
+    "file": "assets/p/lvshi-4.jpg",
+    "src": "律师事务所\\4.jpg",
+    "w": 1600,
+    "h": 1042
+   },
+   {
+    "file": "assets/p/lvshi-5.jpg",
+    "src": "律师事务所\\5.jpg",
+    "w": 1600,
+    "h": 1200
+   }
+  ]
+ },
+ "kuaishan": {
+  "name": "快闪展厅",
+  "images": [
+   {
+    "file": "assets/p/kuaishan-1.jpg",
+    "src": "快闪展厅.jpg",
+    "w": 1600,
+    "h": 1188
+   }
+  ]
+ },
+ "moyizi": {
+  "name": "摩亿姿女装店",
+  "images": [
+   {
+    "file": "assets/p/moyizi-1.jpg",
+    "src": "摩亿姿女装店\\1.jpg",
+    "w": 1600,
+    "h": 705
+   },
+   {
+    "file": "assets/p/moyizi-2.jpg",
+    "src": "摩亿姿女装店\\2.jpg",
+    "w": 1600,
+    "h": 557
+   },
+   {
+    "file": "assets/p/moyizi-3.jpg",
+    "src": "摩亿姿女装店\\3.jpg",
+    "w": 1600,
+    "h": 1120
+   },
+   {
+    "file": "assets/p/moyizi-4.jpg",
+    "src": "摩亿姿女装店\\4.jpg",
+    "w": 1600,
+    "h": 415
+   },
+   {
+    "file": "assets/p/moyizi-5.jpg",
+    "src": "摩亿姿女装店\\5.jpg",
+    "w": 1600,
+    "h": 927
+   }
+  ]
+ },
+ "pulati": {
+  "name": "普拉提",
+  "images": [
+   {
+    "file": "assets/p/pulati-1.jpg",
+    "src": "普拉提\\1.jpg",
+    "w": 1600,
+    "h": 844
+   },
+   {
+    "file": "assets/p/pulati-2.jpg",
+    "src": "普拉提\\2.jpg",
+    "w": 1600,
+    "h": 889
+   },
+   {
+    "file": "assets/p/pulati-3.jpg",
+    "src": "普拉提\\3.jpg",
+    "w": 1397,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/pulati-4.jpg",
+    "src": "普拉提\\4.jpg",
+    "w": 1600,
+    "h": 762
+   },
+   {
+    "file": "assets/p/pulati-5.jpg",
+    "src": "普拉提\\5.jpg",
+    "w": 1600,
+    "h": 569
+   },
+   {
+    "file": "assets/p/pulati-6.jpg",
+    "src": "普拉提\\6.jpg",
+    "w": 1600,
+    "h": 568
+   }
+  ]
+ },
+ "yulin": {
+  "name": "榆林好礼",
+  "images": [
+   {
+    "file": "assets/p/yulin-1.jpg",
+    "src": "榆林好礼\\1.jpg",
+    "w": 1600,
+    "h": 1387
+   },
+   {
+    "file": "assets/p/yulin-2.jpg",
+    "src": "榆林好礼\\2.jpg",
+    "w": 1600,
+    "h": 1009
+   },
+   {
+    "file": "assets/p/yulin-3.jpg",
+    "src": "榆林好礼\\3.jpg",
+    "w": 1600,
+    "h": 475
+   },
+   {
+    "file": "assets/p/yulin-4.jpg",
+    "src": "榆林好礼\\4.jpg",
+    "w": 1600,
+    "h": 1342
+   },
+   {
+    "file": "assets/p/yulin-5.jpg",
+    "src": "榆林好礼\\5.jpg",
+    "w": 1600,
+    "h": 1015
+   },
+   {
+    "file": "assets/p/yulin-6.jpg",
+    "src": "榆林好礼\\6.jpg",
+    "w": 1600,
+    "h": 493
+   }
+  ]
+ },
+ "hanbao": {
+  "name": "汉堡店",
+  "images": [
+   {
+    "file": "assets/p/hanbao-1.jpg",
+    "src": "汉堡店\\1.jpg",
+    "w": 1449,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/hanbao-2.jpg",
+    "src": "汉堡店\\5.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ]
+ },
+ "aidefu": {
+  "name": "爱德福",
+  "images": [
+   {
+    "file": "assets/p/aidefu-1.jpg",
+    "src": "爱德福\\1.jpg",
+    "w": 1600,
+    "h": 665
+   },
+   {
+    "file": "assets/p/aidefu-2.jpg",
+    "src": "爱德福\\2.jpg",
+    "w": 1600,
+    "h": 773
+   },
+   {
+    "file": "assets/p/aidefu-3.jpg",
+    "src": "爱德福\\3.jpg",
+    "w": 1447,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/aidefu-4.jpg",
+    "src": "爱德福\\4.jpg",
+    "w": 1600,
+    "h": 953
+   },
+   {
+    "file": "assets/p/aidefu-5.jpg",
+    "src": "爱德福\\8.jpg",
+    "w": 1600,
+    "h": 1200
+   }
+  ]
+ },
+ "dianjing": {
+  "name": "电竞酒店",
+  "images": [
+   {
+    "file": "assets/p/dianjing-1.jpg",
+    "src": "电竞酒店\\1.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-2.jpg",
+    "src": "电竞酒店\\2.jpg",
+    "w": 1600,
+    "h": 758
+   },
+   {
+    "file": "assets/p/dianjing-3.jpg",
+    "src": "电竞酒店\\2G\\1.jpg",
+    "w": 1405,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-4.jpg",
+    "src": "电竞酒店\\2G\\2.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-5.jpg",
+    "src": "电竞酒店\\2G\\3.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-6.jpg",
+    "src": "电竞酒店\\2G\\4.jpg",
+    "w": 1600,
+    "h": 747
+   },
+   {
+    "file": "assets/p/dianjing-7.jpg",
+    "src": "电竞酒店\\2G\\5.jpg",
+    "w": 1600,
+    "h": 1182
+   },
+   {
+    "file": "assets/p/dianjing-8.jpg",
+    "src": "电竞酒店\\2G\\6.jpg",
+    "w": 1600,
+    "h": 670
+   },
+   {
+    "file": "assets/p/dianjing-9.jpg",
+    "src": "电竞酒店\\3.jpg",
+    "w": 1600,
+    "h": 1182
+   },
+   {
+    "file": "assets/p/dianjing-10.jpg",
+    "src": "电竞酒店\\3g\\1.jpg",
+    "w": 1600,
+    "h": 661
+   },
+   {
+    "file": "assets/p/dianjing-11.jpg",
+    "src": "电竞酒店\\3g\\2.jpg",
+    "w": 1408,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-12.jpg",
+    "src": "电竞酒店\\3g\\3.jpg",
+    "w": 1600,
+    "h": 747
+   },
+   {
+    "file": "assets/p/dianjing-13.jpg",
+    "src": "电竞酒店\\3g\\4.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-14.jpg",
+    "src": "电竞酒店\\3g\\5.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-15.jpg",
+    "src": "电竞酒店\\3g\\6.jpg",
+    "w": 1600,
+    "h": 1182
+   },
+   {
+    "file": "assets/p/dianjing-16.jpg",
+    "src": "电竞酒店\\4.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/dianjing-17.jpg",
+    "src": "电竞酒店\\5.jpg",
+    "w": 1600,
+    "h": 1600
+   }
+  ]
+ },
+ "shengsifan": {
+  "name": "盛思梵美容馆",
+  "images": [
+   {
+    "file": "assets/p/shengsifan-1.jpg",
+    "src": "盛思梵美容馆\\1.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/shengsifan-2.jpg",
+    "src": "盛思梵美容馆\\2.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/shengsifan-3.jpg",
+    "src": "盛思梵美容馆\\3.jpg",
+    "w": 1600,
+    "h": 1227
+   },
+   {
+    "file": "assets/p/shengsifan-4.jpg",
+    "src": "盛思梵美容馆\\4.jpg",
+    "w": 1600,
+    "h": 855
+   }
+  ]
+ },
+ "zhijin": {
+  "name": "知瑾",
+  "images": [
+   {
+    "file": "assets/p/zhijin-1.jpg",
+    "src": "知瑾\\dt\\1l1.jpg",
+    "w": 1600,
+    "h": 1079
+   },
+   {
+    "file": "assets/p/zhijin-2.jpg",
+    "src": "知瑾\\dt\\1l2.jpg",
+    "w": 1600,
+    "h": 1459
+   },
+   {
+    "file": "assets/p/zhijin-3.jpg",
+    "src": "知瑾\\dt\\2l.jpg",
+    "w": 1600,
+    "h": 907
+   },
+   {
+    "file": "assets/p/zhijin-4.jpg",
+    "src": "知瑾\\dt\\3l.jpg",
+    "w": 1600,
+    "h": 938
+   },
+   {
+    "file": "assets/p/zhijin-5.jpg",
+    "src": "知瑾\\dt\\mst.jpg",
+    "w": 1600,
+    "h": 1089
+   }
+  ]
+ },
+ "bieshu": {
+  "name": "美式别墅",
+  "images": [
+   {
+    "file": "assets/p/bieshu-1.jpg",
+    "src": "美式别墅\\1L (1).jpg",
+    "w": 1600,
+    "h": 946
+   },
+   {
+    "file": "assets/p/bieshu-2.jpg",
+    "src": "美式别墅\\1L (2).jpg",
+    "w": 1600,
+    "h": 1242
+   },
+   {
+    "file": "assets/p/bieshu-3.jpg",
+    "src": "美式别墅\\1L (3).jpg",
+    "w": 1600,
+    "h": 1077
+   },
+   {
+    "file": "assets/p/bieshu-4.jpg",
+    "src": "美式别墅\\1L (4).jpg",
+    "w": 1600,
+    "h": 1072
+   },
+   {
+    "file": "assets/p/bieshu-5.jpg",
+    "src": "美式别墅\\1L (5).jpg",
+    "w": 1600,
+    "h": 579
+   },
+   {
+    "file": "assets/p/bieshu-6.jpg",
+    "src": "美式别墅\\222.jpg",
+    "w": 1600,
+    "h": 1368
+   },
+   {
+    "file": "assets/p/bieshu-7.jpg",
+    "src": "美式别墅\\2L主卧.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/bieshu-8.jpg",
+    "src": "美式别墅\\2L主卧卫生间.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/bieshu-9.jpg",
+    "src": "美式别墅\\2L起居室.jpg",
+    "w": 1600,
+    "h": 1368
+   },
+   {
+    "file": "assets/p/bieshu-10.jpg",
+    "src": "美式别墅\\3L主卧.jpg",
+    "w": 1600,
+    "h": 1118
+   },
+   {
+    "file": "assets/p/bieshu-11.jpg",
+    "src": "美式别墅\\3L主卧2.jpg",
+    "w": 1600,
+    "h": 1118
+   },
+   {
+    "file": "assets/p/bieshu-12.jpg",
+    "src": "美式别墅\\3L主卧卫生间.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/bieshu-13.jpg",
+    "src": "美式别墅\\3L电竞房.jpg",
+    "w": 1600,
+    "h": 1600
+   }
+  ]
+ },
+ "chashi": {
+  "name": "茶室",
+  "images": [
+   {
+    "file": "assets/p/chashi-1.jpg",
+    "src": "茶室\\1.jpg",
+    "w": 1600,
+    "h": 1387
+   },
+   {
+    "file": "assets/p/chashi-2.jpg",
+    "src": "茶室\\2.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/chashi-3.jpg",
+    "src": "茶室\\3.jpg",
+    "w": 1600,
+    "h": 1342
+   },
+   {
+    "file": "assets/p/chashi-4.jpg",
+    "src": "茶室\\4.jpg",
+    "w": 1600,
+    "h": 1414
+   },
+   {
+    "file": "assets/p/chashi-5.jpg",
+    "src": "茶室\\5.jpg",
+    "w": 1600,
+    "h": 1460
+   },
+   {
+    "file": "assets/p/chashi-6.jpg",
+    "src": "茶室\\6.jpg",
+    "w": 1600,
+    "h": 1165
+   },
+   {
+    "file": "assets/p/chashi-7.jpg",
+    "src": "茶室\\7.jpg",
+    "w": 1600,
+    "h": 1600
+   }
+  ]
+ },
+ "zuliao": {
+  "name": "足疗店",
+  "images": [
+   {
+    "file": "assets/p/zuliao-1.jpg",
+    "src": "足疗店\\1.jpg",
+    "w": 1600,
+    "h": 1223
+   },
+   {
+    "file": "assets/p/zuliao-2.jpg",
+    "src": "足疗店\\2.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "file": "assets/p/zuliao-3.jpg",
+    "src": "足疗店\\3.jpg",
+    "w": 1600,
+    "h": 1270
+   },
+   {
+    "file": "assets/p/zuliao-4.jpg",
+    "src": "足疗店\\4.jpg",
+    "w": 1600,
+    "h": 1339
+   }
+  ]
+ },
+ "zuidonghu": {
+  "name": "醉东湖",
+  "images": [
+   {
+    "file": "assets/p/zuidonghu-1.jpg",
+    "src": "醉东湖\\1楼前台.jpg",
+    "w": 1600,
+    "h": 1358
+   },
+   {
+    "file": "assets/p/zuidonghu-2.jpg",
+    "src": "醉东湖\\1楼宴会厅.jpg",
+    "w": 1600,
+    "h": 523
+   },
+   {
+    "file": "assets/p/zuidonghu-3.jpg",
+    "src": "醉东湖\\1楼散台.jpg",
+    "w": 1600,
+    "h": 1346
+   },
+   {
+    "file": "assets/p/zuidonghu-4.jpg",
+    "src": "醉东湖\\1楼散台2.jpg",
+    "w": 1600,
+    "h": 338
+   },
+   {
+    "file": "assets/p/zuidonghu-5.jpg",
+    "src": "醉东湖\\1楼过道.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/zuidonghu-6.jpg",
+    "src": "醉东湖\\2.jpg",
+    "w": 1600,
+    "h": 1525
+   },
+   {
+    "file": "assets/p/zuidonghu-7.jpg",
+    "src": "醉东湖\\2楼大包.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/zuidonghu-8.jpg",
+    "src": "醉东湖\\2楼小包.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/zuidonghu-9.jpg",
+    "src": "醉东湖\\2楼跳空.jpg",
+    "w": 1600,
+    "h": 812
+   },
+   {
+    "file": "assets/p/zuidonghu-10.jpg",
+    "src": "醉东湖\\2楼过道.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "file": "assets/p/zuidonghu-11.jpg",
+    "src": "醉东湖\\3.jpg",
+    "w": 1600,
+    "h": 883
+   }
+  ]
+ }
+}

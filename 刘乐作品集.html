@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘乐® — 室内设计师 · 效果图表现与视觉统筹</title>
+<meta name="description" content="刘乐，7年室内设计与效果图可视化经验，累计带队完成500+高端商业与地产项目。高端私宅 / 商业餐饮 / 地产配套 / 办公空间。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* ===== 基础与变量 ===== */
+:root{
+  --paper:#f3f1ec; --ink:#141311; --ink2:#5c584f;
+  --accent:#ff4d00; --accent2:#ff7a3d;
+  --dark:#121110; --dark2:#1c1a18;
+  --line:rgba(20,19,17,.14); --linelight:rgba(255,255,255,.16);
+  --disp:'Archivo Black','Noto Sans SC',sans-serif;
+  --sans:'Inter','Noto Sans SC',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'Space Grotesk','Noto Sans SC',monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+::selection{background:var(--accent);color:#fff}
+.wrap{width:min(1440px,92vw);margin:0 auto}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.acc{color:var(--accent)}
+/* ===== 预加载 ===== */
+#loader{position:fixed;inset:0;z-index:200;background:var(--dark);color:#f5f2ea;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+#loader .l-mark{font-family:var(--disp);font-size:clamp(40px,7vw,84px);letter-spacing:.02em;transform:scaleX(1.12)}
+#loader .l-mark sup{font-size:.25em;color:var(--accent)}
+#loader .l-pct{font-family:var(--mono);font-size:14px;color:#9a958a}
+#loader .l-bar{width:min(320px,60vw);height:1px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+#loader .l-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#loader.done{transform:translateY(-100%);transition:transform .8s var(--ease)}
+/* ===== 自定义光标 ===== */
+#cursor{position:fixed;left:0;top:0;z-index:190;pointer-events:none;width:12px;height:12px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;transition:width .35s var(--ease),height .35s var(--ease),background .3s;mix-blend-mode:normal}
+#cursor span{font-size:13px;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+#cursor.view{width:76px;height:76px;background:rgba(255,77,0,.92)}
+#cursor.view span{opacity:1}
+#cursor.mini{width:40px;height:40px;background:rgba(255,77,0,.35)}
+@media (hover:none),(pointer:coarse){#cursor{display:none}}
+/* ===== 导航 ===== */
+nav{position:sticky;top:0;z-index:100;transition:background .4s,color .4s,box-shadow .4s;color:#fff}
+nav .n-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+nav .logo{font-family:var(--disp);font-size:20px;letter-spacing:.03em;display:flex;align-items:baseline;gap:2px}
+nav .logo sup{font-size:10px;color:var(--accent)}
+nav .n-links{display:flex;gap:34px}
+nav .n-links a{font-size:14px;font-weight:600;display:flex;gap:5px;align-items:flex-start;position:relative;padding:4px 0}
+nav .n-links a sup{font-family:var(--mono);font-size:9px;opacity:.6}
+nav .n-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav .n-links a:hover::after{transform:scaleX(1);transform-origin:left}
+nav .n-card{display:flex;align-items:center;gap:10px;border:1px solid var(--linelight);border-radius:10px;padding:7px 12px 7px 8px;transition:transform .3s var(--ease),background .3s;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+nav .n-card:hover{transform:translateY(-2px)}
+nav .n-card .ava{width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,#ff4d00,#ffb37a);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;flex:none}
+nav .n-card .t{display:flex;flex-direction:column;line-height:1.25}
+nav .n-card .t b{font-size:12.5px}
+nav .n-card .t i{font-style:normal;font-size:10.5px;opacity:.65}
+nav .n-card .ar{font-size:13px;opacity:.7;margin-left:4px}
+nav.light{background:rgba(243,241,236,.88);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav.light .n-card{border-color:var(--line);background:#fff}
+nav .burger{display:none;flex-direction:column;gap:5px;padding:8px}
+nav .burger i{display:block;width:24px;height:2px;background:currentColor;transition:transform .3s,opacity .3s}
+#mnav{position:fixed;inset:0;z-index:99;background:var(--dark);color:#f5f2ea;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden}
+#mnav.open{clip-path:inset(0 0 0% 0);visibility:visible}
+#mnav a{font-family:var(--disp);font-size:clamp(34px,9vw,56px);padding:10px 0;border-bottom:1px solid var(--linelight);display:flex;justify-content:space-between;align-items:center}
+#mnav a sup{font-family:var(--mono);font-size:12px;color:var(--accent)}
+/* ===== HERO ===== */
+#home{position:relative;height:100svh;min-height:640px;margin-top:-72px;overflow:hidden;background:var(--dark);color:#fff}
+.hero-img{position:absolute;inset:-6% 0;will-change:transform}
+.hero-img img{width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(1.15) brightness(.92);transform:scale(1.06)}
+.hero-tint{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(18,17,16,.62) 0%,rgba(18,17,16,.18) 34%,rgba(18,17,16,.16) 60%,rgba(18,17,16,.78) 100%),
+  radial-gradient(120% 90% at 18% 30%,rgba(255,77,0,.42),transparent 60%),
+  radial-gradient(90% 70% at 85% 70%,rgba(20,80,160,.28),transparent 65%);
+  mix-blend-mode:normal}
+.hero-grain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px;pointer-events:none}
+.cross{position:absolute;font-family:var(--mono);font-weight:400;font-size:20px;color:rgba(255,255,255,.85);pointer-events:none;animation:float 6s ease-in-out infinite}
+.cross.c1{left:38%;top:44%}.cross.c2{left:56%;top:58%;animation-delay:-2s}.cross.c3{left:72%;top:40%;animation-delay:-4s}.cross.c4{left:86%;top:52%;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-top{position:absolute;top:120px;left:0;max-width:340px}
+.hero-top p{font-size:15px;line-height:1.85;color:rgba(255,255,255,.92)}
+.hero-top p b{color:#fff}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.6);font-size:14.5px;font-weight:600;transition:gap .3s var(--ease),border-color .3s}
+.hero-cta:hover{gap:16px;border-color:var(--accent2)}
+.hero-cta .ar{color:var(--accent2)}
+.hero-svc{position:absolute;left:0;bottom:clamp(150px,23vh,240px);font-size:14px;line-height:1.9;color:rgba(255,255,255,.85)}
+.hero-svc .mono{font-size:12px;color:var(--accent2)}
+.hero-mark{position:relative;width:100%;line-height:.86;margin-bottom:8px;user-select:none}
+.hero-mark h1{font-family:var(--disp);font-size:clamp(84px,16.5vw,250px);letter-spacing:-.01em;transform:scaleX(1.14);transform-origin:left bottom;white-space:nowrap;background:linear-gradient(97deg,#ffffff 18%,#ffd9c0 46%,#ffe9d6 60%,#cfe3ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-mark h1 sup{font-size:.18em;-webkit-text-fill-color:#fff;vertical-align:super}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 0 18px;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.75)}
+.hero-foot .bars{letter-spacing:-1px;opacity:.6}
+.hero-foot .r{display:flex;gap:18px;align-items:center}
+.hero-scroll{display:flex;align-items:center;gap:8px}
+.hero-scroll i{display:block;width:1px;height:26px;background:rgba(255,255,255,.5);position:relative;overflow:hidden}
+.hero-scroll i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--accent2);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+/* ===== 跑马灯 ===== */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper);padding:20px 0}
+.ticker .tk{display:flex;width:max-content;animation:mq 26s linear infinite}
+.ticker .tk>div{display:flex;align-items:center;gap:38px;padding-right:38px;white-space:nowrap}
+.ticker .tk span{font-family:var(--disp);font-size:clamp(22px,3vw,38px);letter-spacing:.01em}
+.ticker .tk .dot{color:var(--accent);font-size:20px}
+.ticker .tk .en{font-family:var(--mono);font-weight:500;font-size:clamp(14px,1.6vw,20px);color:var(--ink2);letter-spacing:.14em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ===== 通用 section 头 ===== */
+section{position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:clamp(34px,5vw,64px);font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.sec-head .l{display:flex;gap:16px;align-items:baseline}
+.sec-head .l b{color:var(--ink);font-weight:700}
+.sec-head .num{color:var(--accent)}
+.pad{padding:clamp(70px,9vw,130px) 0}
+h2.big{font-family:var(--disp);font-size:clamp(38px,5.6vw,84px);line-height:1.06;letter-spacing:.005em}
+h2.big .en{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(13px,1.3vw,16px);letter-spacing:.22em;color:var(--ink2);margin-bottom:16px}
+/* ===== 关于我 ===== */
+#about .a-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:clamp(24px,3.5vw,56px);align-items:start;margin-top:clamp(36px,5vw,70px)}
+#about .a-col .tag{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:14px;display:block}
+#about .a-col h3{font-size:21px;font-weight:900;margin-bottom:12px}
+#about .a-col p{font-size:14.5px;color:var(--ink2)}
+#about .a-col.mid{position:relative}
+#about .a-img{overflow:hidden;border-radius:4px;aspect-ratio:3/4}
+#about .a-img img{width:100%;height:118%;object-fit:cover;will-change:transform}
+#about .a-stats{display:flex;gap:34px;margin-top:22px}
+#about .a-stats .st b{font-family:var(--disp);font-size:clamp(28px,3vw,44px);display:block;line-height:1}
+#about .a-stats .st span{font-size:12.5px;color:var(--ink2)}
+#about .a-col.right{padding-top:clamp(60px,9vw,150px)}
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(50px,7vw,90px);padding:26px 0;overflow:hidden}
+.logos .tk{display:flex;width:max-content;animation:mq 30s linear infinite}
+.logos .tk>div{display:flex;align-items:center;gap:70px;padding-right:70px;white-space:nowrap}
+.logos .lg{font-size:clamp(19px,2.2vw,28px);color:#2a2823;opacity:.75;transition:opacity .3s}
+.logos .lg:hover{opacity:1}
+.logos .lg.w1{font-family:var(--disp);letter-spacing:.02em}
+.logos .lg.w2{font-weight:900;font-family:var(--sans)}
+.logos .lg.w3{font-family:var(--mono);font-weight:700;letter-spacing:.1em}
+.logos .sep{color:var(--accent);font-size:14px}
+/* ===== 精选作品 堆叠卡 ===== */
+#work{background:var(--dark);color:#f5f2ea}
+#work .sec-head{border-color:var(--linelight);color:#9a958a}
+#work .sec-head .l b{color:#f5f2ea}
+#work .w-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#work h2.big .en{color:#9a958a}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linelight);border-radius:999px;padding:10px 20px;font-size:13.5px;font-weight:600;transition:background .3s,color .3s,transform .3s var(--ease)}
+.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+.stack{margin-top:clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:26px}
+.stack-card{position:sticky;top:calc(90px + var(--i)*30px);background:var(--dark2);border:1px solid var(--linelight);border-radius:14px;overflow:hidden;cursor:pointer;will-change:transform;transform-origin:center top}
+.stack-card .sc-img{aspect-ratio:16/8.6;overflow:hidden}
+.stack-card .sc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.stack-card:hover .sc-img img{transform:scale(1.045);filter:saturate(1.1)}
+.stack-card .sc-cap{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:14px}
+.stack-card .sc-cap .l{display:flex;align-items:baseline;gap:16px}
+.stack-card .sc-cap .idx{font-family:var(--mono);font-size:12px;color:var(--accent2)}
+.stack-card .sc-cap h3{font-size:clamp(19px,2.2vw,27px);font-weight:900}
+.stack-card .sc-cap .cat{font-family:var(--mono);font-size:12.5px;color:#9a958a}
+.stack-card .sc-cap .go{width:40px;height:40px;border:1px solid var(--linelight);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;transition:background .3s,transform .3s var(--ease);flex:none}
+.stack-card:hover .sc-cap .go{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+/* ===== 核心能力 ===== */
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,70px);align-items:center;padding:clamp(40px,5vw,70px) 0;border-top:1px solid var(--line)}
+.svc-row:first-of-type{border-top:none}
+.svc-row .sv-img{overflow:hidden;border-radius:6px;aspect-ratio:4/3}
+.svc-row .sv-img img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.svc-row .sv-txt .no{font-family:var(--disp);font-size:clamp(52px,6vw,92px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--accent);display:block;margin-bottom:18px}
+.svc-row .sv-txt .tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--ink2);display:block;margin-bottom:8px}
+.svc-row .sv-txt h3{font-size:clamp(24px,2.8vw,36px);font-weight:900;margin-bottom:14px}
+.svc-row .sv-txt p{font-size:15px;color:var(--ink2);max-width:480px}
+.svc-row .sv-txt .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.svc-row .sv-txt .tools span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--ink2)}
+.svc-row.flip .sv-img{order:2}
+/* ===== 职业经历 卡片 ===== */
+#exp .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(36px,5vw,60px)}
+.plan{border:1px solid var(--line);border-radius:16px;padding:30px 28px;display:flex;flex-direction:column;background:#faf8f4;transition:transform .4s var(--ease),box-shadow .4s}
+.plan:hover{transform:translateY(-8px);box-shadow:0 24px 50px -30px rgba(20,19,17,.35)}
+.plan .p-tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
+.plan h3{font-size:22px;font-weight:900;line-height:1.3}
+.plan .p-sub{font-size:13.5px;color:var(--ink2);margin:6px 0 18px}
+.plan .p-date{font-family:var(--disp);font-size:clamp(22px,2vw,28px);margin-bottom:4px}
+.plan .p-date small{font-family:var(--mono);font-size:12px;color:var(--ink2);font-weight:400;display:block;margin-top:4px}
+.plan ul{list-style:none;margin:20px 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
+.plan ul li{font-size:13.8px;display:flex;gap:10px;line-height:1.6;color:var(--ink2)}
+.plan ul li::before{content:"+";color:var(--accent);font-weight:700;flex:none}
+.plan .p-btn{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;font-size:14px;font-weight:700;transition:color .3s}
+.plan .p-btn:hover{color:var(--accent)}
+.plan.dark{background:var(--dark);color:#f5f2ea;border-color:var(--dark)}
+.plan.dark .p-sub,.plan.dark ul li{color:#a8a399}
+.plan.dark .p-date small{color:#a8a399}
+.plan.dark .p-btn{border-color:var(--linelight)}
+.plan.dark .p-btn:hover{color:var(--accent2)}
+.plan.dark .p-badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:3px 12px;margin-left:10px;vertical-align:middle}
+/* ===== 理念 大字引言 ===== */
+#quote{background:var(--dark);color:#f5f2ea}
+#quote .q-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+#quote .q-mark{font-family:var(--disp);font-size:80px;color:var(--accent);line-height:.6;display:block;margin-bottom:26px}
+#quote blockquote{font-size:clamp(26px,3.6vw,52px);font-weight:900;line-height:1.35;letter-spacing:.01em}
+#quote blockquote em{font-style:normal;color:var(--accent2)}
+#quote .q-who{display:flex;align-items:center;gap:14px;margin-top:34px}
+#quote .q-who .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ff4d00,#ffb37a);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:19px}
+#quote .q-who .t b{display:block;font-size:15px}
+#quote .q-who .t span{font-size:12.5px;color:#9a958a}
+#quote .q-img{overflow:hidden;border-radius:8px;aspect-ratio:3/3.8}
+#quote .q-img img{width:100%;height:118%;object-fit:cover;will-change:transform}
+#quote .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--linelight);margin-top:clamp(50px,6vw,80px);padding-top:36px}
+#quote .stats .st b{font-family:var(--disp);font-size:clamp(34px,4.4vw,64px);line-height:1;display:block}
+#quote .stats .st b i{font-style:normal;color:var(--accent)}
+#quote .stats .st span{font-size:13px;color:#9a958a;display:block;margin-top:8px}
+/* ===== 全部作品 画廊 ===== */
+#gallery .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(30px,4vw,50px)}
+#gallery .filters button{font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:9px 20px;transition:all .3s}
+#gallery .filters button:hover{border-color:var(--ink)}
+#gallery .filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px)}
+.g-item{cursor:pointer;will-change:transform}
+.g-item:nth-child(3n+2){transform:translateY(clamp(20px,3.5vw,56px))}
+.g-item .gi-img{overflow:hidden;border-radius:6px;aspect-ratio:4/3;position:relative}
+.g-item:nth-child(4n+1) .gi-img{aspect-ratio:3/3.6}
+.g-item .gi-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.g-item:hover .gi-img img{transform:scale(1.07)}
+.g-item .gi-img::after{content:"查看 ↗";position:absolute;right:14px;top:14px;background:rgba(18,17,16,.72);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:6px 14px;opacity:0;transform:translateY(-6px);transition:all .35s var(--ease);backdrop-filter:blur(6px)}
+.g-item:hover .gi-img::after{opacity:1;transform:translateY(0)}
+.g-item .gi-cap{display:flex;justify-content:space-between;align-items:baseline;padding:13px 2px;gap:10px}
+.g-item .gi-cap h3{font-size:16.5px;font-weight:700}
+.g-item .gi-cap .cat{font-family:var(--mono);font-size:11.5px;color:var(--ink2);flex:none}
+.g-item.hide{display:none}
+/* ===== 橙色跑马灯横幅 ===== */
+.band-wrap{overflow:hidden;padding:14px 0}
+.band{background:var(--accent);color:#fff;overflow:hidden;padding:26px 0;transform:rotate(-1.2deg) scale(1.02);margin:clamp(26px,4vw,60px) 0}
+.band .tk{display:flex;width:max-content;animation:mq 22s linear infinite}
+.band .tk>div{display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap}
+.band .tk span{font-family:var(--disp);font-size:clamp(26px,3.6vw,50px)}
+.band .tk .en{font-family:var(--mono);font-weight:500;font-size:clamp(14px,1.6vw,20px);letter-spacing:.2em;opacity:.85}
+.band .tk .b-img{width:clamp(90px,10vw,150px);height:clamp(56px,6.4vw,92px);border-radius:8px;overflow:hidden;flex:none}
+.band .tk .b-img img{width:100%;height:100%;object-fit:cover}
+/* ===== FAQ ===== */
+#faq .f-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(30px,5vw,80px);align-items:start}
+#faq .f-img{overflow:hidden;border-radius:8px;aspect-ratio:3/3.5;position:sticky;top:100px}
+#faq .f-img img{width:100%;height:100%;object-fit:cover}
+.f-item{border-bottom:1px solid var(--line)}
+.f-item:first-child{border-top:1px solid var(--line)}
+.f-item .f-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 4px;text-align:left;font-size:clamp(16px,1.7vw,20px);font-weight:700;transition:color .3s}
+.f-item .f-q:hover{color:var(--accent)}
+.f-item .f-q .pm{font-family:var(--mono);font-size:22px;font-weight:400;color:var(--accent);transition:transform .45s var(--ease);flex:none}
+.f-item.open .f-q .pm{transform:rotate(45deg)}
+.f-item .f-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.f-item.open .f-a{grid-template-rows:1fr}
+.f-item .f-a>div{overflow:hidden}
+.f-item .f-a p{font-size:14.5px;color:var(--ink2);padding:0 4px 26px;max-width:640px}
+/* ===== 页脚 ===== */
+footer{background:var(--dark);color:#f5f2ea;padding:clamp(80px,10vw,140px) 0 34px;position:relative;overflow:hidden}
+footer .f-glow{position:absolute;left:50%;top:-40%;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,77,0,.28),transparent);pointer-events:none}
+footer .f-cta{position:relative;text-align:center}
+footer .f-cta .tag{font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:#9a958a;display:block;margin-bottom:24px}
+footer .f-cta h2{font-family:var(--disp);font-size:clamp(44px,8.4vw,128px);line-height:1.04;letter-spacing:.01em}
+footer .f-cta h2 .l2{display:block;background:linear-gradient(95deg,#fff 20%,#ffd9c0 55%,#cfe3ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .f-btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;border-radius:999px;padding:18px 40px;font-size:16px;font-weight:700;margin-top:44px;transition:transform .35s var(--ease),background .3s;will-change:transform}
+footer .f-btn:hover{background:#ff6a26;transform:translateY(-3px)}
+footer .f-contacts{display:flex;justify-content:center;gap:clamp(22px,4vw,60px);flex-wrap:wrap;margin-top:52px;font-family:var(--mono);font-size:14px;color:#c9c4ba}
+footer .f-contacts a{display:flex;gap:9px;align-items:center;transition:color .3s}
+footer .f-contacts a:hover{color:var(--accent2)}
+footer .f-contacts .ic{color:var(--accent2)}
+footer .f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--linelight);margin-top:clamp(60px,8vw,100px);padding-top:24px;font-family:var(--mono);font-size:12px;color:#8b867c}
+footer .f-bottom .links{display:flex;gap:22px}
+footer .f-bottom a:hover{color:#fff}
+#toTop{display:flex;align-items:center;gap:8px;transition:color .3s}
+#toTop:hover{color:var(--accent2)}
+/* ===== 项目详情弹层 ===== */
+#modal{position:fixed;inset:0;z-index:150;display:none}
+#modal.open{display:block}
+#modal .m-bg{position:absolute;inset:0;background:rgba(14,13,12,.66);backdrop-filter:blur(8px);transition:opacity .4s}
+#modal .m-panel{position:absolute;inset:0 0 0 auto;width:min(920px,100vw);background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .65s var(--ease)}
+#modal.open .m-panel{transform:translateX(0)}
+#modal.closing{display:block}
+#modal.closing .m-panel{transform:translateX(100%)}
+#modal.closing .m-bg{opacity:0}
+#modal .m-head{position:sticky;top:0;z-index:5;background:rgba(243,241,236,.92);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,44px);border-bottom:1px solid var(--line)}
+#modal .m-head .nav-btns{display:flex;gap:10px}
+#modal .m-head button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .3s}
+#modal .m-head button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#modal .m-head .m-close:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+#modal .m-body{padding:clamp(24px,4vw,48px) clamp(20px,4vw,44px) 70px}
+#modal .m-cat{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.16em;display:block;margin-bottom:10px}
+#modal .m-title{font-family:var(--disp);font-size:clamp(30px,4.4vw,52px);line-height:1.1;margin-bottom:16px}
+#modal .m-desc{font-size:15px;color:var(--ink2);max-width:640px;margin-bottom:34px}
+#modal .m-imgs{display:flex;flex-direction:column;gap:18px}
+#modal .m-imgs img{width:100%;border-radius:8px}
+#modal .m-meta{display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+#projectData{display:none}
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  #about .a-grid{grid-template-columns:1fr 1fr}
+  #about .a-col.right{grid-column:1/-1;padding-top:0}
+  #exp .plans{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:repeat(2,1fr)}
+  .g-item:nth-child(3n+2){transform:none}
+  .g-item:nth-child(2n){transform:translateY(30px)}
+  #quote .stats{grid-template-columns:repeat(2,1fr);gap:30px}
+}
+@media (max-width:760px){
+  nav .n-links,nav .n-card{display:none}
+  nav .burger{display:flex}
+  .hero-top{top:104px;max-width:78vw}
+  .hero-svc{display:none}
+  .hero-mark h1{transform:scaleX(1.05)}
+  #about .a-grid{grid-template-columns:1fr}
+  #about .a-col.mid{order:-1}
+  .svc-row{grid-template-columns:1fr}
+  .svc-row.flip .sv-img{order:0}
+  #quote .q-grid{grid-template-columns:1fr}
+  #quote .q-img{aspect-ratio:4/3}
+  .g-grid{grid-template-columns:1fr}
+  .g-item:nth-child(2n){transform:none}
+  #faq .f-grid{grid-template-columns:1fr}
+  #faq .f-img{position:relative;top:0;aspect-ratio:16/9}
+  .stack-card{top:calc(76px + var(--i)*16px)}
+  .stack-card .sc-img{aspect-ratio:4/3}
+  .stack-card .sc-cap .cat{display:none}
+  footer .f-contacts{flex-direction:column;align-items:center;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 预加载 ===== -->
+<div id="loader">
+  <div class="l-mark"><span>LIU LE</span><sup>®</sup></div>
+  <div class="l-bar"><i></i></div>
+  <div class="l-pct"><span id="loadPct">0</span>%</div>
+</div>
+
+<div id="cursor"><span>查看</span></div>
+
+<!-- ===== 导航 ===== -->
+<nav id="nav">
+  <div class="wrap n-in">
+    <a class="logo" href="#home"><span>刘乐</span><sup>®</sup></a>
+    <div class="n-links">
+      <a href="#home"><span>首页</span><sup>01</sup></a>
+      <a href="#work"><span>作品</span><sup>02</sup></a>
+      <a href="#about"><span>关于</span><sup>03</sup></a>
+      <a href="#contact"><span>联系</span><sup>04</sup></a>
+    </div>
+    <a class="n-card" href="#about">
+      <span class="ava"><span>刘</span></span>
+      <span class="t"><b>认识设计师</b><i>刘乐 · 室内设计师</i></span>
+      <span class="ar">↗</span>
+    </a>
+    <button class="burger" id="burger" aria-label="菜单"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+<div id="mnav">
+  <a href="#home"><span>首页</span><sup>01</sup></a>
+  <a href="#work"><span>作品</span><sup>02</sup></a>
+  <a href="#about"><span>关于</span><sup>03</sup></a>
+  <a href="#contact"><span>联系</span><sup>04</sup></a>
+</div>
+
+<!-- ===== HERO ===== -->
+<header id="home">
+  <div class="hero-img"><img src="assets/p/zuidonghu-1.jpg" alt="醉东湖大型商业餐饮效果图"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-grain"></div>
+  <span class="cross c1">+</span><span class="cross c2">+</span><span class="cross c3">+</span><span class="cross c4">+</span>
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <p><b>7 年室内设计与效果图可视化</b>，累计带队完成 <b>500+</b> 高端商业与地产项目，从需求拆解到渲染交付的<b>全流程视觉统筹</b>。</p>
+      <a class="hero-cta" href="#work"><span>查看作品</span><span class="ar">↗</span></a>
+    </div>
+    <div class="hero-svc">
+      <span class="mono">01/ 效果图表现</span><br>
+      <span>空间可视化</span><br>
+      <span>视觉统筹</span>
+    </div>
+    <div class="hero-mark"><h1>LIU LE<sup>®</sup></h1></div>
+    <div class="hero-foot">
+      <span><span>© 2026</span> <span class="bars">|ıllıı|lııll|</span> <span>刘乐 · 室内设计师</span></span>
+      <span class="r">
+        <span>武汉 WUHAN, CN</span>
+        <span id="clock">--:--</span>
+        <span class="hero-scroll"><i></i><span>SCROLL</span></span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 跑马灯 ===== -->
+<div class="ticker" aria-hidden="true">
+  <div class="tk">
+    <div><span>设计驱动</span><span class="dot">✦</span><span class="en">DESIGN-DRIVEN</span><span class="dot">✦</span><span>视觉表现</span><span class="dot">✦</span><span class="en">VISUALIZATION</span><span class="dot">✦</span><span>空间叙事</span><span class="dot">✦</span><span class="en">SPATIAL NARRATIVE</span><span class="dot">✦</span></div>
+    <div><span>设计驱动</span><span class="dot">✦</span><span class="en">DESIGN-DRIVEN</span><span class="dot">✦</span><span>视觉表现</span><span class="dot">✦</span><span class="en">VISUALIZATION</span><span class="dot">✦</span><span>空间叙事</span><span class="dot">✦</span><span class="en">SPATIAL NARRATIVE</span><span class="dot">✦</span></div>
+  </div>
+</div>
+
+<!-- ===== 关于我 ===== -->
+<section id="about" class="pad">
+  <div class="wrap">
+    <div class="sec-head"><span class="l"><span class="num">(01)</span><b>关于我</b><span>ABOUT</span></span><span>2019 — 2026</span></div>
+    <h2 class="big" data-reveal><span class="en">IGNITING IDEAS WITH PRECISION</span><span>把设计意图，<br>转译为<em class="acc">可落地</em>的视觉。</span></h2>
+    <div class="a-grid">
+      <div class="a-col" data-reveal>
+        <span class="tag">(Pre) 需求拆解</span>
+        <h3>理解方案，先于表现</h3>
+        <p>覆盖高端私宅、商业餐饮、地产配套、办公空间等类型。从需求拆解与方案理解出发，把握空间尺度、动线逻辑与氛围调性，把设计语言转译为可执行的视觉表现计划。</p>
+        <div class="a-stats">
+          <div class="st"><b class="acc">7</b><span>年行业经验</span></div>
+          <div class="st"><b>500+</b><span>项目交付</span></div>
+        </div>
+      </div>
+      <div class="a-col mid" data-reveal>
+        <div class="a-img"><img src="assets/p/chashi-1.jpg" alt="茶室庭院效果图" loading="lazy"></div>
+      </div>
+      <div class="a-col right" data-reveal>
+        <span class="tag">(+Post) 视觉表现</span>
+        <h3>光影、材质与氛围</h3>
+        <p>3ds Max / SketchUp + Corona / V-Ray 全流程渲染，注重材质还原与光影氛围，配合 Photoshop 后期润色，高效支持方案汇报、项目投标与甲方沟通。</p>
+        <span class="tag" style="margin-top:30px">(=Results) 落地交付</span>
+        <h3>规范与双重审核</h3>
+        <p>制定出图规范与质量审核标准，执行初稿、终稿双重审核，重点把控比例尺度、光影氛围、材质还原与画面完整性，保障项目按期高质量交付。</p>
+      </div>
+    </div>
+    <div class="logos" aria-label="服务过的企业与客户">
+      <div class="tk">
+        <div><span class="lg w1">名筑佳艺</span><span class="sep">✦</span><span class="lg w2">本末设计</span><span class="sep">✦</span><span class="lg w3">中建</span><span class="sep">✦</span><span class="lg w1">华创天盛</span><span class="sep">✦</span><span class="lg w2">世豪同创</span><span class="sep">✦</span><span class="lg w3">醉东湖</span><span class="sep">✦</span><span class="lg w1">宝可梦全案</span><span class="sep">✦</span><span class="lg w2">山野优选</span><span class="sep">✦</span></div>
+        <div><span class="lg w1">名筑佳艺</span><span class="sep">✦</span><span class="lg w2">本末设计</span><span class="sep">✦</span><span class="lg w3">中建</span><span class="sep">✦</span><span class="lg w1">华创天盛</span><span class="sep">✦</span><span class="lg w2">世豪同创</span><span class="sep">✦</span><span class="lg w3">醉东湖</span><span class="sep">✦</span><span class="lg w1">宝可梦全案</span><span class="sep">✦</span><span class="lg w2">山野优选</span><span class="sep">✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 精选作品 堆叠 ===== -->
+<section id="work" class="pad">
+  <div class="wrap">
+    <div class="sec-head"><span class="l"><span class="num">(02)</span><b>精选作品</b><span>SELECTED WORK</span></span><span>FX — 26'</span></div>
+    <div class="w-top">
+      <h2 class="big" data-reveal><span class="en">FEATURED PROJECTS</span><span>五个项目，<br>五种空间叙事。</span></h2>
+      <a class="chip" href="#gallery"><span>查看全部 (22)</span><span>↗</span></a>
+    </div>
+    <div class="stack">
+      <article class="stack-card" style="--i:0" data-project="zuidonghu" data-cursor="view">
+        <div class="sc-img"><img src="assets/p/zuidonghu-1.jpg" alt="醉东湖大型餐饮" loading="lazy"></div>
+        <div class="sc-cap"><span class="l"><span class="idx">01</span><h3>醉东湖 · 大型餐饮</h3><span class="cat">大场景渲染 / 团队协作</span></span><span class="go">↗</span></div>
+      </article>
+      <article class="stack-card" style="--i:1" data-project="baokemeng" data-cursor="view">
+        <div class="sc-img"><img src="assets/p/baokemeng-1.jpg" alt="宝可梦主题商业全案" loading="lazy"></div>
+        <div class="sc-cap"><span class="l"><span class="idx">02</span><h3>宝可梦主题全案</h3><span class="cat">视觉统筹 / 最终定稿</span></span><span class="go">↗</span></div>
+      </article>
+      <article class="stack-card" style="--i:2" data-project="shihao" data-cursor="view">
+        <div class="sc-img"><img src="assets/p/shihao-1.jpg" alt="世豪同创厂房办公" loading="lazy"></div>
+        <div class="sc-cap"><span class="l"><span class="idx">03</span><h3>世豪同创 · 厂房办公</h3><span class="cat">主创把控 / 最终定稿</span></span><span class="go">↗</span></div>
+      </article>
+      <article class="stack-card" style="--i:3" data-project="bieshu" data-cursor="view">
+        <div class="sc-img"><img src="assets/p/bieshu-1.jpg" alt="美式别墅私宅" loading="lazy"></div>
+        <div class="sc-cap"><span class="l"><span class="idx">04</span><h3>美式别墅</h3><span class="cat">高端私宅 / 光影氛围</span></span><span class="go">↗</span></div>
+      </article>
+      <article class="stack-card" style="--i:4" data-project="chashi" data-cursor="view">
+        <div class="sc-img"><img src="assets/p/chashi-1.jpg" alt="茶室庭院" loading="lazy"></div>
+        <div class="sc-cap"><span class="l"><span class="idx">05</span><h3>茶室</h3><span class="cat">东方禅意 / 材质还原</span></span><span class="go">↗</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 核心能力 ===== -->
+<section id="services" class="pad">
+  <div class="wrap">
+    <div class="sec-head"><span class="l"><span class="num">(03)</span><b>核心能力</b><span>PREMIUM SERVICES</span></span><span>01 — 03</span></div>
+    <div class="svc-row">
+      <div class="sv-img" data-reveal><img src="assets/p/dianjing-1.jpg" alt="电竞酒店客房效果图" loading="lazy"></div>
+      <div class="sv-txt" data-reveal>
+        <span class="no">01</span>
+        <span class="tag">RENDERING / 设计表现</span>
+        <h3>效果图表现</h3>
+        <p>空间构图、灯光材质、后期润色与效果图审核的完整能力链。从概念意向到商业级成图，精准还原设计细节与材质质感，让方案在汇报与投标中先声夺人。</p>
+        <div class="tools"><span>3ds Max</span><span>SketchUp</span><span>Corona</span><span>V-Ray</span><span>Photoshop</span></div>
+      </div>
+    </div>
+    <div class="svc-row flip">
+      <div class="sv-img" data-reveal><img src="assets/p/shihao-2.jpg" alt="世豪同创办公空间" loading="lazy"></div>
+      <div class="sv-txt" data-reveal>
+        <span class="no">02</span>
+        <span class="tag">LEADERSHIP / 项目统筹</span>
+        <h3>视觉统筹与质量审核</h3>
+        <p>需求拆解、项目排期、团队分工、初稿/终稿双重审核与跨部门协作。制定并执行出图规范，把控比例尺度、光影氛围与画面完整性，带队完成 500+ 项目按期高质量交付。</p>
+        <div class="tools"><span>出图规范</span><span>双重审核</span><span>排期分工</span><span>甲方沟通</span></div>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="sv-img" data-reveal><img src="assets/p/kuaishan-1.jpg" alt="科技快闪展厅" loading="lazy"></div>
+      <div class="sv-txt" data-reveal>
+        <span class="no">03</span>
+        <span class="tag">AI WORKFLOW / 效率革新</span>
+        <h3>AI 辅助工作流</h3>
+        <p>用 AI 绘图工具做概念意向、风格探索与方案参考；用 ChatGPT 辅助资料整理、设计说明与文案优化；用 Codex 辅助代码编写、脚本调试与工作流程优化，让效率成为品质的一部分。</p>
+        <div class="tools"><span>AI 绘图</span><span>ChatGPT</span><span>Codex</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 职业经历 ===== -->
+<section id="exp" class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="l"><span class="num">(04)</span><b>职业经历</b><span>EXPERIENCE</span></span><span>2016 — 2026</span></div>
+    <h2 class="big" data-reveal><span class="en">CAREER PATH</span><span>七年，两段旅程。</span></h2>
+    <div class="plans">
+      <div class="plan" data-reveal>
+        <span class="p-tag">STARTER / 起点</span>
+        <h3>本末设计</h3>
+        <span class="p-sub">效果图设计师</span>
+        <div class="p-date"><span>2019 — 2022</span><small>2019.04 – 2022.04</small></div>
+        <ul>
+          <li><span>独立完成中大型项目方案及效果图绘制</span></li>
+          <li><span>配合设计总监推进项目交付</span></li>
+          <li><span>对接并梳理客户需求，参与方案创意与设计调整</span></li>
+          <li><span>参与质量把控，提升方案可执行性与完成度</span></li>
+        </ul>
+        <a class="p-btn" href="mailto:1946778872@qq.com"><span>联系我</span><span>↗</span></a>
+      </div>
+      <div class="plan dark" data-reveal>
+        <span class="p-tag">PROFESSIONAL / 核心经历<span class="p-badge">视觉统筹</span></span>
+        <h3>武汉名筑佳艺建筑装饰工程有限公司</h3>
+        <span class="p-sub">室内设计 · 效果图主创与小组统筹</span>
+        <div class="p-date"><span>2022 — 2026</span><small>2022.06 – 2026.05</small></div>
+        <ul>
+          <li><span>核心项目效果图主创，高端私宅 / 商业店铺 / 地产配套视觉表现与渲染交付</span></li>
+          <li><span>制定出图规范与质量审核标准，执行初稿、终稿双重审核</span></li>
+          <li><span>协同主创设计师优化空间方案、表现角度与氛围调性</span></li>
+          <li><span>支持方案汇报与项目投标</span></li>
+          <li><span>协调排期、人员分工及技术问题，保障按期高质量交付</span></li>
+        </ul>
+        <a class="p-btn" href="mailto:1946778872@qq.com"><span>联系我</span><span>↗</span></a>
+      </div>
+      <div class="plan" data-reveal>
+        <span class="p-tag">FOUNDATION / 技能与教育</span>
+        <h3>技能栈</h3>
+        <span class="p-sub">武汉市第一职业教育中心 · 室内设计（2016 – 2019）</span>
+        <div class="p-date"><span>TOOLS</span><small>设计表现 × 项目统筹 × AI</small></div>
+        <ul>
+          <li><span>3ds Max / SketchUp 空间建模</span></li>
+          <li><span>Corona / V-Ray 渲染表现</span></li>
+          <li><span>Photoshop 后期润色与效果图审核</span></li>
+          <li><span>AI 绘图 / ChatGPT / Codex 辅助工作流</span></li>
+          <li><span>需求拆解 / 项目排期 / 团队分工 / 甲方沟通</span></li>
+        </ul>
+        <a class="p-btn" href="mailto:1946778872@qq.com"><span>联系我</span><span>↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 理念引言 + 数据 ===== -->
+<section id="quote" class="pad">
+  <div class="wrap">
+    <div class="q-grid">
+      <div data-reveal>
+        <span class="q-mark">“</span>
+        <blockquote><span>注重<em>空间尺度</em>、<em>材质还原</em>、<em>光影氛围</em>与落地可行性——让每一张效果图，都经得起落成后的对照。</span></blockquote>
+        <div class="q-who">
+          <span class="ava"><span>刘</span></span>
+          <span class="t"><b>刘乐</b><span>室内设计师 / 效果图表现与视觉统筹</span></span>
+        </div>
+      </div>
+      <div class="q-img" data-reveal><img src="assets/p/zuliao-1.jpg" alt="休闲会所前厅效果图" loading="lazy"></div>
+    </div>
+    <div class="stats">
+      <div class="st"><b><span class="count" data-to="7">0</span><i>年</i></b><span>设计与可视化经验</span></div>
+      <div class="st"><b><span class="count" data-to="500">0</span><i>+</i></b><span>高端商业与地产项目</span></div>
+      <div class="st"><b><span class="count" data-to="22">0</span><i>组</i></b><span>本页精选作品系列</span></div>
+      <div class="st"><b><span class="count" data-to="4">0</span><i>类</i></b><span>私宅 / 餐饮 / 地产 / 办公</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 全部作品 ===== -->
+<section id="gallery" class="pad">
+  <div class="wrap">
+    <div class="sec-head"><span class="l"><span class="num">(05)</span><b>全部作品</b><span>ALL PROJECTS</span></span><span>22 SERIES</span></div>
+    <h2 class="big" data-reveal style="margin-bottom:34px"><span class="en">PROJECT ARCHIVE</span><span>作品档案。</span></h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all"><span>全部 (22)</span></button>
+      <button data-f="canyin"><span>餐饮空间</span></button>
+      <button data-f="bangong"><span>办公空间</span></button>
+      <button data-f="lingshou"><span>零售门店</span></button>
+      <button data-f="sizhai"><span>高端私宅</span></button>
+      <button data-f="xiuxian"><span>休闲运动</span></button>
+      <button data-f="qita"><span>酒店 · 美业 · 展陈</span></button>
+    </div>
+    <div class="g-grid" id="gGrid">
+      <div class="g-item" data-cat="canyin" data-project="zuidonghu" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/zuidonghu-1.jpg" alt="醉东湖 · 大型餐饮" loading="lazy"></div>
+        <div class="gi-cap"><h3>醉东湖 · 大型餐饮</h3><span class="cat">餐饮空间 / 01</span></div>
+      </div>
+      <div class="g-item" data-cat="canyin" data-project="baokemeng" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/baokemeng-1.jpg" alt="宝可梦主题全案" loading="lazy"></div>
+        <div class="gi-cap"><h3>宝可梦主题全案</h3><span class="cat">主题餐饮 / 02</span></div>
+      </div>
+      <div class="g-item" data-cat="bangong" data-project="shihao" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/shihao-1.jpg" alt="世豪同创 · 厂房办公" loading="lazy"></div>
+        <div class="gi-cap"><h3>世豪同创 · 厂房办公</h3><span class="cat">办公空间 / 03</span></div>
+      </div>
+      <div class="g-item" data-cat="sizhai" data-project="bieshu" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/bieshu-1.jpg" alt="美式别墅" loading="lazy"></div>
+        <div class="gi-cap"><h3>美式别墅</h3><span class="cat">高端私宅 / 04</span></div>
+      </div>
+      <div class="g-item" data-cat="xiuxian" data-project="chashi" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/chashi-1.jpg" alt="茶室" loading="lazy"></div>
+        <div class="gi-cap"><h3>茶室</h3><span class="cat">休闲空间 / 05</span></div>
+      </div>
+      <div class="g-item" data-cat="canyin" data-project="dongbei" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/dongbei-1.jpg" alt="东北菜馆" loading="lazy"></div>
+        <div class="gi-cap"><h3>东北菜馆</h3><span class="cat">餐饮空间 / 06</span></div>
+      </div>
+      <div class="g-item" data-cat="bangong" data-project="zhongjian" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/zhongjian-1.jpg" alt="中建 · 会议空间" loading="lazy"></div>
+        <div class="gi-cap"><h3>中建 · 会议空间</h3><span class="cat">办公空间 / 07</span></div>
+      </div>
+      <div class="g-item" data-cat="xiuxian" data-project="jianshen" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/jianshen-1.jpg" alt="健身房" loading="lazy"></div>
+        <div class="gi-cap"><h3>健身房</h3><span class="cat">运动空间 / 08</span></div>
+      </div>
+      <div class="g-item" data-cat="bangong" data-project="huachuang" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/huachuang-1.jpg" alt="华创天盛" loading="lazy"></div>
+        <div class="gi-cap"><h3>华创天盛</h3><span class="cat">办公空间 / 09</span></div>
+      </div>
+      <div class="g-item" data-cat="xiuxian" data-project="taiqiu" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/taiqiu-1.jpg" alt="台球厅" loading="lazy"></div>
+        <div class="gi-cap"><h3>台球厅</h3><span class="cat">运动空间 / 10</span></div>
+      </div>
+      <div class="g-item" data-cat="lingshou" data-project="shanye" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/shanye-1.jpg" alt="山野优选" loading="lazy"></div>
+        <div class="gi-cap"><h3>山野优选</h3><span class="cat">零售门店 / 11</span></div>
+      </div>
+      <div class="g-item" data-cat="bangong" data-project="lvshi" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/lvshi-1.jpg" alt="律师事务所" loading="lazy"></div>
+        <div class="gi-cap"><h3>律师事务所</h3><span class="cat">办公空间 / 12</span></div>
+      </div>
+      <div class="g-item" data-cat="qita" data-project="kuaishan" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/kuaishan-1.jpg" alt="快闪展厅" loading="lazy"></div>
+        <div class="gi-cap"><h3>快闪展厅</h3><span class="cat">展陈空间 / 13</span></div>
+      </div>
+      <div class="g-item" data-cat="lingshou" data-project="moyizi" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/moyizi-1.jpg" alt="摩亿姿女装店" loading="lazy"></div>
+        <div class="gi-cap"><h3>摩亿姿女装店</h3><span class="cat">零售门店 / 14</span></div>
+      </div>
+      <div class="g-item" data-cat="xiuxian" data-project="pulati" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/pulati-1.jpg" alt="普拉提馆" loading="lazy"></div>
+        <div class="gi-cap"><h3>普拉提馆</h3><span class="cat">运动空间 / 15</span></div>
+      </div>
+      <div class="g-item" data-cat="lingshou" data-project="yulin" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/yulin-1.jpg" alt="榆林好礼" loading="lazy"></div>
+        <div class="gi-cap"><h3>榆林好礼</h3><span class="cat">零售门店 / 16</span></div>
+      </div>
+      <div class="g-item" data-cat="canyin" data-project="hanbao" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/hanbao-1.jpg" alt="汉堡店" loading="lazy"></div>
+        <div class="gi-cap"><h3>汉堡店</h3><span class="cat">餐饮空间 / 17</span></div>
+      </div>
+      <div class="g-item" data-cat="bangong" data-project="aidefu" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/aidefu-1.jpg" alt="爱德福 · 办公接待" loading="lazy"></div>
+        <div class="gi-cap"><h3>爱德福 · 办公接待</h3><span class="cat">办公空间 / 18</span></div>
+      </div>
+      <div class="g-item" data-cat="qita" data-project="dianjing" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/dianjing-1.jpg" alt="电竞酒店" loading="lazy"></div>
+        <div class="gi-cap"><h3>电竞酒店</h3><span class="cat">酒店空间 / 19</span></div>
+      </div>
+      <div class="g-item" data-cat="qita" data-project="shengsifan" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/shengsifan-1.jpg" alt="盛思梵美容馆" loading="lazy"></div>
+        <div class="gi-cap"><h3>盛思梵美容馆</h3><span class="cat">美业空间 / 20</span></div>
+      </div>
+      <div class="g-item" data-cat="lingshou" data-project="zhijin" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/zhijin-1.jpg" alt="知瑾" loading="lazy"></div>
+        <div class="gi-cap"><h3>知瑾</h3><span class="cat">零售门店 / 21</span></div>
+      </div>
+      <div class="g-item" data-cat="xiuxian" data-project="zuliao" data-cursor="view">
+        <div class="gi-img"><img src="assets/p/zuliao-1.jpg" alt="足疗店" loading="lazy"></div>
+        <div class="gi-cap"><h3>足疗店</h3><span class="cat">休闲空间 / 22</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 橙色横幅 ===== -->
+<div class="band-wrap">
+<div class="band" aria-hidden="true">
+  <div class="tk">
+    <div><span>让每一个空间都被看见</span><span class="en">LET EVERY SPACE BE SEEN</span><span class="b-img"><img src="assets/p/hanbao-1.jpg" alt="" loading="lazy"></span><span>更快 · 更好 · 更落地</span><span class="en">FASTER / BETTER / GROUNDED</span><span class="b-img"><img src="assets/p/taiqiu-1.jpg" alt="" loading="lazy"></span></div>
+    <div><span>让每一个空间都被看见</span><span class="en">LET EVERY SPACE BE SEEN</span><span class="b-img"><img src="assets/p/hanbao-1.jpg" alt="" loading="lazy"></span><span>更快 · 更好 · 更落地</span><span class="en">FASTER / BETTER / GROUNDED</span><span class="b-img"><img src="assets/p/taiqiu-1.jpg" alt="" loading="lazy"></span></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="l"><span class="num">(06)</span><b>常见问题</b><span>FAQ</span></span><span>Q & A</span></div>
+    <div class="f-grid">
+      <div class="f-img" data-reveal><img src="assets/p/shengsifan-1.jpg" alt="盛思梵美容馆效果图" loading="lazy"></div>
+      <div data-reveal>
+        <div class="f-item open">
+          <button class="f-q"><span>你擅长哪些空间类型？</span><span class="pm">+</span></button>
+          <div class="f-a"><div><p>7 年经验覆盖高端私宅、商业餐饮、地产配套、办公空间等类型，累计带队完成 500+ 高端商业与地产项目。本页收录的 22 组作品涵盖餐饮、办公、零售、私宅、休闲运动、酒店、美业与展陈空间。</p></div></div>
+        </div>
+        <div class="f-item">
+          <button class="f-q"><span>使用什么软件与渲染器？</span><span class="pm">+</span></button>
+          <div class="f-a"><div><p>熟练使用 3ds Max、SketchUp 建模，Corona、V-Ray 渲染，Photoshop 后期润色，掌握空间构图、灯光材质与效果图审核的完整流程。</p></div></div>
+        </div>
+        <div class="f-item">
+          <button class="f-q"><span>一个项目的出图流程是怎样的？</span><span class="pm">+</span></button>
+          <div class="f-a"><div><p>需求拆解 → 方案理解 → 构图与灯光材质设定 → 初稿审核 → 后期润色 → 终稿交付。全程注重空间尺度、材质还原、光影氛围与落地可行性，高效配合方案汇报、项目投标及甲方沟通。</p></div></div>
+        </div>
+        <div class="f-item">
+          <button class="f-q"><span>如何保障出图质量？</span><span class="pm">+</span></button>
+          <div class="f-a"><div><p>制定出图规范与质量审核标准，执行初稿、终稿双重审核，重点把控比例尺度、光影氛围、材质还原与画面完整性；同时协调排期与人员分工，保障项目按期高质量交付。</p></div></div>
+        </div>
+        <div class="f-item">
+          <button class="f-q"><span>AI 工具在你的工作流里做什么？</span><span class="pm">+</span></button>
+          <div class="f-a"><div><p>AI 绘图工具用于概念意向、风格探索与方案参考；ChatGPT 辅助资料整理、设计说明与文案优化；Codex 辅助代码编写、脚本调试及工作流程优化。AI 是效率放大器，最终品质仍由专业审核把关。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 联系 ===== -->
+<footer id="contact">
+  <div class="f-glow"></div>
+  <div class="wrap">
+    <div class="f-cta">
+      <span class="tag">(07) — CONTACT / 联系我</span>
+      <h2 data-reveal><span>一起创造</span><span class="l2">好空间。</span></h2>
+      <a class="f-btn" href="mailto:1946778872@qq.com" data-magnet><span>发起合作</span><span>↗</span></a>
+      <div class="f-contacts">
+        <a href="tel:18171459663"><span class="ic">✆</span><span>181 7145 9663</span></a>
+        <a href="mailto:1946778872@qq.com"><span class="ic">✉</span><span>1946778872@qq.com</span></a>
+        <span><span class="ic">◎</span> <span>湖北 · 武汉</span></span>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span><span>© 2026 刘乐</span> · <span>室内设计师 / 效果图表现与视觉统筹</span></span>
+      <span class="links">
+        <a href="#work"><span>作品</span></a>
+        <a href="#about"><span>关于</span></a>
+        <a href="#exp"><span>经历</span></a>
+      </span>
+      <a id="toTop" href="#home"><span>回到顶部</span><span>↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 项目详情弹层 ===== -->
+<div id="modal" aria-hidden="true">
+  <div class="m-bg" id="mBg"></div>
+  <div class="m-panel" id="mPanel">
+    <div class="m-head">
+      <div class="nav-btns">
+        <button id="mPrev" aria-label="上一个项目">←</button>
+        <button id="mNext" aria-label="下一个项目">→</button>
+      </div>
+      <button class="m-close" id="mClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ===== 项目数据（静态，供弹层克隆） ===== -->
+<div id="projectData">
+  <article data-project="zuidonghu">
+    <span class="m-cat">餐饮空间 / 01 — 11 张</span>
+    <h3 class="m-title">醉东湖 · 大型餐饮</h3>
+    <p class="m-desc">大型商业餐饮效果图项目。统筹大场景空间渲染、灯光氛围与人流动线视觉表达，协调多人分工，按期完成商业级效果图交付，获得甲方与设计方认可。</p>
+    <div class="m-imgs">
+      <img src="assets/p/zuidonghu-1.jpg" alt="醉东湖 · 大型餐饮 效果图 1" loading="lazy">
+      <img src="assets/p/zuidonghu-2.jpg" alt="醉东湖 · 大型餐饮 效果图 2" loading="lazy">
+      <img src="assets/p/zuidonghu-3.jpg" alt="醉东湖 · 大型餐饮 效果图 3" loading="lazy">
+      <img src="assets/p/zuidonghu-4.jpg" alt="醉东湖 · 大型餐饮 效果图 4" loading="lazy">
+      <img src="assets/p/zuidonghu-5.jpg" alt="醉东湖 · 大型餐饮 效果图 5" loading="lazy">
+      <img src="assets/p/zuidonghu-6.jpg" alt="醉东湖 · 大型餐饮 效果图 6" loading="lazy">
+      <img src="assets/p/zuidonghu-7.jpg" alt="醉东湖 · 大型餐饮 效果图 7" loading="lazy">
+      <img src="assets/p/zuidonghu-8.jpg" alt="醉东湖 · 大型餐饮 效果图 8" loading="lazy">
+      <img src="assets/p/zuidonghu-9.jpg" alt="醉东湖 · 大型餐饮 效果图 9" loading="lazy">
+      <img src="assets/p/zuidonghu-10.jpg" alt="醉东湖 · 大型餐饮 效果图 10" loading="lazy">
+      <img src="assets/p/zuidonghu-11.jpg" alt="醉东湖 · 大型餐饮 效果图 11" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="baokemeng">
+    <span class="m-cat">主题餐饮 / 02 — 5 张</span>
+    <h3 class="m-title">宝可梦主题全案</h3>
+    <p class="m-desc">宝可梦效果图全案，负责视觉统筹与最终定稿。制定整体视觉表现方案，统筹团队出品、光影氛围与终稿品质，项目顺利落地。</p>
+    <div class="m-imgs">
+      <img src="assets/p/baokemeng-1.jpg" alt="宝可梦主题全案 效果图 1" loading="lazy">
+      <img src="assets/p/baokemeng-2.jpg" alt="宝可梦主题全案 效果图 2" loading="lazy">
+      <img src="assets/p/baokemeng-3.jpg" alt="宝可梦主题全案 效果图 3" loading="lazy">
+      <img src="assets/p/baokemeng-4.jpg" alt="宝可梦主题全案 效果图 4" loading="lazy">
+      <img src="assets/p/baokemeng-5.jpg" alt="宝可梦主题全案 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="shihao">
+    <span class="m-cat">办公空间 / 03 — 29 张</span>
+    <h3 class="m-title">世豪同创 · 厂房办公</h3>
+    <p class="m-desc">千万级厂房办公效果图项目，主创把控与最终定稿。精准还原设计细节与材质质感，完善软装及空间氛围表现，覆盖门头、大堂、办公、会议、庭院与露台等完整空间序列。</p>
+    <div class="m-imgs">
+      <img src="assets/p/shihao-1.jpg" alt="世豪同创 · 厂房办公 效果图 1" loading="lazy">
+      <img src="assets/p/shihao-2.jpg" alt="世豪同创 · 厂房办公 效果图 2" loading="lazy">
+      <img src="assets/p/shihao-3.jpg" alt="世豪同创 · 厂房办公 效果图 3" loading="lazy">
+      <img src="assets/p/shihao-4.jpg" alt="世豪同创 · 厂房办公 效果图 4" loading="lazy">
+      <img src="assets/p/shihao-5.jpg" alt="世豪同创 · 厂房办公 效果图 5" loading="lazy">
+      <img src="assets/p/shihao-6.jpg" alt="世豪同创 · 厂房办公 效果图 6" loading="lazy">
+      <img src="assets/p/shihao-7.jpg" alt="世豪同创 · 厂房办公 效果图 7" loading="lazy">
+      <img src="assets/p/shihao-8.jpg" alt="世豪同创 · 厂房办公 效果图 8" loading="lazy">
+      <img src="assets/p/shihao-9.jpg" alt="世豪同创 · 厂房办公 效果图 9" loading="lazy">
+      <img src="assets/p/shihao-10.jpg" alt="世豪同创 · 厂房办公 效果图 10" loading="lazy">
+      <img src="assets/p/shihao-11.jpg" alt="世豪同创 · 厂房办公 效果图 11" loading="lazy">
+      <img src="assets/p/shihao-12.jpg" alt="世豪同创 · 厂房办公 效果图 12" loading="lazy">
+      <img src="assets/p/shihao-13.jpg" alt="世豪同创 · 厂房办公 效果图 13" loading="lazy">
+      <img src="assets/p/shihao-14.jpg" alt="世豪同创 · 厂房办公 效果图 14" loading="lazy">
+      <img src="assets/p/shihao-15.jpg" alt="世豪同创 · 厂房办公 效果图 15" loading="lazy">
+      <img src="assets/p/shihao-16.jpg" alt="世豪同创 · 厂房办公 效果图 16" loading="lazy">
+      <img src="assets/p/shihao-17.jpg" alt="世豪同创 · 厂房办公 效果图 17" loading="lazy">
+      <img src="assets/p/shihao-18.jpg" alt="世豪同创 · 厂房办公 效果图 18" loading="lazy">
+      <img src="assets/p/shihao-19.jpg" alt="世豪同创 · 厂房办公 效果图 19" loading="lazy">
+      <img src="assets/p/shihao-20.jpg" alt="世豪同创 · 厂房办公 效果图 20" loading="lazy">
+      <img src="assets/p/shihao-21.jpg" alt="世豪同创 · 厂房办公 效果图 21" loading="lazy">
+      <img src="assets/p/shihao-22.jpg" alt="世豪同创 · 厂房办公 效果图 22" loading="lazy">
+      <img src="assets/p/shihao-23.jpg" alt="世豪同创 · 厂房办公 效果图 23" loading="lazy">
+      <img src="assets/p/shihao-24.jpg" alt="世豪同创 · 厂房办公 效果图 24" loading="lazy">
+      <img src="assets/p/shihao-25.jpg" alt="世豪同创 · 厂房办公 效果图 25" loading="lazy">
+      <img src="assets/p/shihao-26.jpg" alt="世豪同创 · 厂房办公 效果图 26" loading="lazy">
+      <img src="assets/p/shihao-27.jpg" alt="世豪同创 · 厂房办公 效果图 27" loading="lazy">
+      <img src="assets/p/shihao-28.jpg" alt="世豪同创 · 厂房办公 效果图 28" loading="lazy">
+      <img src="assets/p/shihao-29.jpg" alt="世豪同创 · 厂房办公 效果图 29" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="bieshu">
+    <span class="m-cat">高端私宅 / 04 — 13 张</span>
+    <h3 class="m-title">美式别墅</h3>
+    <p class="m-desc">美式风格高端私宅。明亮通透的自然采光、护墙板线条与软装层次表现，注重空间尺度与材质还原。</p>
+    <div class="m-imgs">
+      <img src="assets/p/bieshu-1.jpg" alt="美式别墅 效果图 1" loading="lazy">
+      <img src="assets/p/bieshu-2.jpg" alt="美式别墅 效果图 2" loading="lazy">
+      <img src="assets/p/bieshu-3.jpg" alt="美式别墅 效果图 3" loading="lazy">
+      <img src="assets/p/bieshu-4.jpg" alt="美式别墅 效果图 4" loading="lazy">
+      <img src="assets/p/bieshu-5.jpg" alt="美式别墅 效果图 5" loading="lazy">
+      <img src="assets/p/bieshu-6.jpg" alt="美式别墅 效果图 6" loading="lazy">
+      <img src="assets/p/bieshu-7.jpg" alt="美式别墅 效果图 7" loading="lazy">
+      <img src="assets/p/bieshu-8.jpg" alt="美式别墅 效果图 8" loading="lazy">
+      <img src="assets/p/bieshu-9.jpg" alt="美式别墅 效果图 9" loading="lazy">
+      <img src="assets/p/bieshu-10.jpg" alt="美式别墅 效果图 10" loading="lazy">
+      <img src="assets/p/bieshu-11.jpg" alt="美式别墅 效果图 11" loading="lazy">
+      <img src="assets/p/bieshu-12.jpg" alt="美式别墅 效果图 12" loading="lazy">
+      <img src="assets/p/bieshu-13.jpg" alt="美式别墅 效果图 13" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="chashi">
+    <span class="m-cat">休闲空间 / 05 — 7 张</span>
+    <h3 class="m-title">茶室</h3>
+    <p class="m-desc">庭院式茶室空间。木构格栅、青砖与绿植光影交织，以克制的材质语言呈现东方禅意氛围。</p>
+    <div class="m-imgs">
+      <img src="assets/p/chashi-1.jpg" alt="茶室 效果图 1" loading="lazy">
+      <img src="assets/p/chashi-2.jpg" alt="茶室 效果图 2" loading="lazy">
+      <img src="assets/p/chashi-3.jpg" alt="茶室 效果图 3" loading="lazy">
+      <img src="assets/p/chashi-4.jpg" alt="茶室 效果图 4" loading="lazy">
+      <img src="assets/p/chashi-5.jpg" alt="茶室 效果图 5" loading="lazy">
+      <img src="assets/p/chashi-6.jpg" alt="茶室 效果图 6" loading="lazy">
+      <img src="assets/p/chashi-7.jpg" alt="茶室 效果图 7" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="dongbei">
+    <span class="m-cat">餐饮空间 / 06 — 5 张</span>
+    <h3 class="m-title">东北菜馆</h3>
+    <p class="m-desc">中式围合包间，圆形吊顶灯膜与暖色灯光营造团圆餐桌氛围，木饰面与红色挂画点缀在地烟火气。</p>
+    <div class="m-imgs">
+      <img src="assets/p/dongbei-1.jpg" alt="东北菜馆 效果图 1" loading="lazy">
+      <img src="assets/p/dongbei-2.jpg" alt="东北菜馆 效果图 2" loading="lazy">
+      <img src="assets/p/dongbei-3.jpg" alt="东北菜馆 效果图 3" loading="lazy">
+      <img src="assets/p/dongbei-4.jpg" alt="东北菜馆 效果图 4" loading="lazy">
+      <img src="assets/p/dongbei-5.jpg" alt="东北菜馆 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="zhongjian">
+    <span class="m-cat">办公空间 / 07 — 6 张</span>
+    <h3 class="m-title">中建 · 会议空间</h3>
+    <p class="m-desc">地产配套会议空间。庄重秩序感的长桌布局与红色文化墙表现，把控大空间的灯光均匀度与材质细节。</p>
+    <div class="m-imgs">
+      <img src="assets/p/zhongjian-1.jpg" alt="中建 · 会议空间 效果图 1" loading="lazy">
+      <img src="assets/p/zhongjian-2.jpg" alt="中建 · 会议空间 效果图 2" loading="lazy">
+      <img src="assets/p/zhongjian-3.jpg" alt="中建 · 会议空间 效果图 3" loading="lazy">
+      <img src="assets/p/zhongjian-4.jpg" alt="中建 · 会议空间 效果图 4" loading="lazy">
+      <img src="assets/p/zhongjian-5.jpg" alt="中建 · 会议空间 效果图 5" loading="lazy">
+      <img src="assets/p/zhongjian-6.jpg" alt="中建 · 会议空间 效果图 6" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="jianshen">
+    <span class="m-cat">运动空间 / 08 — 5 张</span>
+    <h3 class="m-title">健身房</h3>
+    <p class="m-desc">红黑撞色的力量训练区，裸露工业顶面与线性灯光塑造动感氛围，器械布局与动线清晰表达。</p>
+    <div class="m-imgs">
+      <img src="assets/p/jianshen-1.jpg" alt="健身房 效果图 1" loading="lazy">
+      <img src="assets/p/jianshen-2.jpg" alt="健身房 效果图 2" loading="lazy">
+      <img src="assets/p/jianshen-3.jpg" alt="健身房 效果图 3" loading="lazy">
+      <img src="assets/p/jianshen-4.jpg" alt="健身房 效果图 4" loading="lazy">
+      <img src="assets/p/jianshen-5.jpg" alt="健身房 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="huachuang">
+    <span class="m-cat">办公空间 / 09 — 6 张</span>
+    <h3 class="m-title">华创天盛</h3>
+    <p class="m-desc">企业办公前厅与走廊。品牌橙色视觉贯穿空间导视，玻璃隔断与开放工位呈现高效透明的办公氛围。</p>
+    <div class="m-imgs">
+      <img src="assets/p/huachuang-1.jpg" alt="华创天盛 效果图 1" loading="lazy">
+      <img src="assets/p/huachuang-2.jpg" alt="华创天盛 效果图 2" loading="lazy">
+      <img src="assets/p/huachuang-3.jpg" alt="华创天盛 效果图 3" loading="lazy">
+      <img src="assets/p/huachuang-4.jpg" alt="华创天盛 效果图 4" loading="lazy">
+      <img src="assets/p/huachuang-5.jpg" alt="华创天盛 效果图 5" loading="lazy">
+      <img src="assets/p/huachuang-6.jpg" alt="华创天盛 效果图 6" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="taiqiu">
+    <span class="m-cat">运动空间 / 10 — 5 张</span>
+    <h3 class="m-title">台球厅</h3>
+    <p class="m-desc">极简灰调台球空间。线性灯光、石材墙面与深色木饰面的克制表达，让球桌成为空间主角。</p>
+    <div class="m-imgs">
+      <img src="assets/p/taiqiu-1.jpg" alt="台球厅 效果图 1" loading="lazy">
+      <img src="assets/p/taiqiu-2.jpg" alt="台球厅 效果图 2" loading="lazy">
+      <img src="assets/p/taiqiu-3.jpg" alt="台球厅 效果图 3" loading="lazy">
+      <img src="assets/p/taiqiu-4.jpg" alt="台球厅 效果图 4" loading="lazy">
+      <img src="assets/p/taiqiu-5.jpg" alt="台球厅 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="shanye">
+    <span class="m-cat">零售门店 / 11 — 4 张</span>
+    <h3 class="m-title">山野优选</h3>
+    <p class="m-desc">社区生鲜门店门头与内场。绿色品牌识别、货架陈列与灯光色温的细致把控，传递新鲜与亲和。</p>
+    <div class="m-imgs">
+      <img src="assets/p/shanye-1.jpg" alt="山野优选 效果图 1" loading="lazy">
+      <img src="assets/p/shanye-2.jpg" alt="山野优选 效果图 2" loading="lazy">
+      <img src="assets/p/shanye-3.jpg" alt="山野优选 效果图 3" loading="lazy">
+      <img src="assets/p/shanye-4.jpg" alt="山野优选 效果图 4" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="lvshi">
+    <span class="m-cat">办公空间 / 12 — 5 张</span>
+    <h3 class="m-title">律师事务所</h3>
+    <p class="m-desc">律所接待与办公区。木饰面、书架墙与暖光营造专业、可信赖的空间气质。</p>
+    <div class="m-imgs">
+      <img src="assets/p/lvshi-1.jpg" alt="律师事务所 效果图 1" loading="lazy">
+      <img src="assets/p/lvshi-2.jpg" alt="律师事务所 效果图 2" loading="lazy">
+      <img src="assets/p/lvshi-3.jpg" alt="律师事务所 效果图 3" loading="lazy">
+      <img src="assets/p/lvshi-4.jpg" alt="律师事务所 效果图 4" loading="lazy">
+      <img src="assets/p/lvshi-5.jpg" alt="律师事务所 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="kuaishan">
+    <span class="m-cat">展陈空间 / 13 — 1 张</span>
+    <h3 class="m-title">快闪展厅</h3>
+    <p class="m-desc">科技品牌快闪展厅。蓝白基调、发光灯膜与多媒体展项构建未来感展陈叙事。</p>
+    <div class="m-imgs">
+      <img src="assets/p/kuaishan-1.jpg" alt="快闪展厅 效果图 1" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="moyizi">
+    <span class="m-cat">零售门店 / 14 — 5 张</span>
+    <h3 class="m-title">摩亿姿女装店</h3>
+    <p class="m-desc">女装零售空间。米色基调与曲线陈列道具，柔和灯光下呈现织物质感与逛店动线。</p>
+    <div class="m-imgs">
+      <img src="assets/p/moyizi-1.jpg" alt="摩亿姿女装店 效果图 1" loading="lazy">
+      <img src="assets/p/moyizi-2.jpg" alt="摩亿姿女装店 效果图 2" loading="lazy">
+      <img src="assets/p/moyizi-3.jpg" alt="摩亿姿女装店 效果图 3" loading="lazy">
+      <img src="assets/p/moyizi-4.jpg" alt="摩亿姿女装店 效果图 4" loading="lazy">
+      <img src="assets/p/moyizi-5.jpg" alt="摩亿姿女装店 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="pulati">
+    <span class="m-cat">运动空间 / 15 — 6 张</span>
+    <h3 class="m-title">普拉提馆</h3>
+    <p class="m-desc">普拉提训练空间。木色与留白构建安静专注的运动氛围，器械区与训练区层次分明。</p>
+    <div class="m-imgs">
+      <img src="assets/p/pulati-1.jpg" alt="普拉提馆 效果图 1" loading="lazy">
+      <img src="assets/p/pulati-2.jpg" alt="普拉提馆 效果图 2" loading="lazy">
+      <img src="assets/p/pulati-3.jpg" alt="普拉提馆 效果图 3" loading="lazy">
+      <img src="assets/p/pulati-4.jpg" alt="普拉提馆 效果图 4" loading="lazy">
+      <img src="assets/p/pulati-5.jpg" alt="普拉提馆 效果图 5" loading="lazy">
+      <img src="assets/p/pulati-6.jpg" alt="普拉提馆 效果图 6" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="yulin">
+    <span class="m-cat">零售门店 / 16 — 6 张</span>
+    <h3 class="m-title">榆林好礼</h3>
+    <p class="m-desc">城市文创好礼集合店。深色基调、阶梯式陈列与花艺点缀，讲述在地物产的当代表达。</p>
+    <div class="m-imgs">
+      <img src="assets/p/yulin-1.jpg" alt="榆林好礼 效果图 1" loading="lazy">
+      <img src="assets/p/yulin-2.jpg" alt="榆林好礼 效果图 2" loading="lazy">
+      <img src="assets/p/yulin-3.jpg" alt="榆林好礼 效果图 3" loading="lazy">
+      <img src="assets/p/yulin-4.jpg" alt="榆林好礼 效果图 4" loading="lazy">
+      <img src="assets/p/yulin-5.jpg" alt="榆林好礼 效果图 5" loading="lazy">
+      <img src="assets/p/yulin-6.jpg" alt="榆林好礼 效果图 6" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="hanbao">
+    <span class="m-cat">餐饮空间 / 17 — 2 张</span>
+    <h3 class="m-title">汉堡店</h3>
+    <p class="m-desc">手作汉堡门店。美式复古招牌、红白配色与街头烟火气，小尺度空间的高识别度表达。</p>
+    <div class="m-imgs">
+      <img src="assets/p/hanbao-1.jpg" alt="汉堡店 效果图 1" loading="lazy">
+      <img src="assets/p/hanbao-2.jpg" alt="汉堡店 效果图 2" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="aidefu">
+    <span class="m-cat">办公空间 / 18 — 5 张</span>
+    <h3 class="m-title">爱德福 · 办公接待</h3>
+    <p class="m-desc">新中式办公接待区。木格栅、山水挂画与对称布局，呈现东方秩序感与商务温度。</p>
+    <div class="m-imgs">
+      <img src="assets/p/aidefu-1.jpg" alt="爱德福 · 办公接待 效果图 1" loading="lazy">
+      <img src="assets/p/aidefu-2.jpg" alt="爱德福 · 办公接待 效果图 2" loading="lazy">
+      <img src="assets/p/aidefu-3.jpg" alt="爱德福 · 办公接待 效果图 3" loading="lazy">
+      <img src="assets/p/aidefu-4.jpg" alt="爱德福 · 办公接待 效果图 4" loading="lazy">
+      <img src="assets/p/aidefu-5.jpg" alt="爱德福 · 办公接待 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="dianjing">
+    <span class="m-cat">酒店空间 / 19 — 17 张</span>
+    <h3 class="m-title">电竞酒店</h3>
+    <p class="m-desc">电竞主题客房。二次元视觉墙绘、竞技设备与氛围灯光的一体化表现，年轻化的住宿体验。</p>
+    <div class="m-imgs">
+      <img src="assets/p/dianjing-1.jpg" alt="电竞酒店 效果图 1" loading="lazy">
+      <img src="assets/p/dianjing-2.jpg" alt="电竞酒店 效果图 2" loading="lazy">
+      <img src="assets/p/dianjing-3.jpg" alt="电竞酒店 效果图 3" loading="lazy">
+      <img src="assets/p/dianjing-4.jpg" alt="电竞酒店 效果图 4" loading="lazy">
+      <img src="assets/p/dianjing-5.jpg" alt="电竞酒店 效果图 5" loading="lazy">
+      <img src="assets/p/dianjing-6.jpg" alt="电竞酒店 效果图 6" loading="lazy">
+      <img src="assets/p/dianjing-7.jpg" alt="电竞酒店 效果图 7" loading="lazy">
+      <img src="assets/p/dianjing-8.jpg" alt="电竞酒店 效果图 8" loading="lazy">
+      <img src="assets/p/dianjing-9.jpg" alt="电竞酒店 效果图 9" loading="lazy">
+      <img src="assets/p/dianjing-10.jpg" alt="电竞酒店 效果图 10" loading="lazy">
+      <img src="assets/p/dianjing-11.jpg" alt="电竞酒店 效果图 11" loading="lazy">
+      <img src="assets/p/dianjing-12.jpg" alt="电竞酒店 效果图 12" loading="lazy">
+      <img src="assets/p/dianjing-13.jpg" alt="电竞酒店 效果图 13" loading="lazy">
+      <img src="assets/p/dianjing-14.jpg" alt="电竞酒店 效果图 14" loading="lazy">
+      <img src="assets/p/dianjing-15.jpg" alt="电竞酒店 效果图 15" loading="lazy">
+      <img src="assets/p/dianjing-16.jpg" alt="电竞酒店 效果图 16" loading="lazy">
+      <img src="assets/p/dianjing-17.jpg" alt="电竞酒店 效果图 17" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="shengsifan">
+    <span class="m-cat">美业空间 / 20 — 4 张</span>
+    <h3 class="m-title">盛思梵美容馆</h3>
+    <p class="m-desc">曲线吊顶与粉调灯光，拱形元素与柔和材质构建治愈感的美容空间氛围。</p>
+    <div class="m-imgs">
+      <img src="assets/p/shengsifan-1.jpg" alt="盛思梵美容馆 效果图 1" loading="lazy">
+      <img src="assets/p/shengsifan-2.jpg" alt="盛思梵美容馆 效果图 2" loading="lazy">
+      <img src="assets/p/shengsifan-3.jpg" alt="盛思梵美容馆 效果图 3" loading="lazy">
+      <img src="assets/p/shengsifan-4.jpg" alt="盛思梵美容馆 效果图 4" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="zhijin">
+    <span class="m-cat">零售门店 / 21 — 5 张</span>
+    <h3 class="m-title">知瑾</h3>
+    <p class="m-desc">木质货架与暖光陈列，安静精致的零售空间质感，材质与灯光的细腻还原。</p>
+    <div class="m-imgs">
+      <img src="assets/p/zhijin-1.jpg" alt="知瑾 效果图 1" loading="lazy">
+      <img src="assets/p/zhijin-2.jpg" alt="知瑾 效果图 2" loading="lazy">
+      <img src="assets/p/zhijin-3.jpg" alt="知瑾 效果图 3" loading="lazy">
+      <img src="assets/p/zhijin-4.jpg" alt="知瑾 效果图 4" loading="lazy">
+      <img src="assets/p/zhijin-5.jpg" alt="知瑾 效果图 5" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+  <article data-project="zuliao">
+    <span class="m-cat">休闲空间 / 22 — 4 张</span>
+    <h3 class="m-title">足疗店</h3>
+    <p class="m-desc">休闲会所前厅。蓝色水幕光墙、大理石前台与艺术吊灯，戏剧张力与松弛感并存。</p>
+    <div class="m-imgs">
+      <img src="assets/p/zuliao-1.jpg" alt="足疗店 效果图 1" loading="lazy">
+      <img src="assets/p/zuliao-2.jpg" alt="足疗店 效果图 2" loading="lazy">
+      <img src="assets/p/zuliao-3.jpg" alt="足疗店 效果图 3" loading="lazy">
+      <img src="assets/p/zuliao-4.jpg" alt="足疗店 效果图 4" loading="lazy">
+    </div>
+    <div class="m-meta"><span>设计表现：刘乐</span><span>工具：3ds Max / Corona / V-Ray</span><span>© 2026 LIU LE</span></div>
+  </article>
+</div>
+
+<script>
+/* ===== 动画库加载：jsDelivr 主源 -> jsDelivr 备源 -> cdnjs 兜底；全部失败自动降级 ===== */
+(function(){
+  var F='https://fastly.jsdelivr.net/npm/',C='https://cdn.jsdelivr.net/npm/',J='https://cdnjs.cloudflare.com/ajax/libs/';
+  function load(urls,done){
+    var i=0;
+    (function next(){
+      if(i>=urls.length){done(false);return;}
+      var s=document.createElement('script'),t=setTimeout(function(){s.onload=s.onerror=null;next();},2500);
+      s.src=urls[i++];
+      s.onload=function(){clearTimeout(t);done(true);};
+      s.onerror=function(){clearTimeout(t);next();};
+      document.head.appendChild(s);
+    })();
+  }
+  function boot(){if(window.__booted)return;window.__booted=true;if(window.__bootApp)window.__bootApp();}
+  window.__libsDone=false;
+  load([F+'gsap@3.12.5/dist/gsap.min.js',C+'gsap@3.12.5/dist/gsap.min.js',J+'gsap/3.12.5/gsap.min.js'],function(ok){
+    if(!ok||!window.gsap){window.__libsDone=true;boot();return;}
+    load([F+'gsap@3.12.5/dist/ScrollTrigger.min.js',C+'gsap@3.12.5/dist/ScrollTrigger.min.js',J+'gsap/3.12.5/ScrollTrigger.min.js'],function(){
+      load([F+'lenis@1.1.14/dist/lenis.min.js',C+'lenis@1.1.14/dist/lenis.min.js'],function(){
+        window.__libsDone=true;boot();
+      });
+    });
+  });
+  setTimeout(function(){window.__libsDone=true;boot();},6000);
+})();
+</script>
+<script>
+function __bootApp(){
+/* ===== 基础 ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch=matchMedia('(hover: none)').matches;
+const hasGsap=!!(window.gsap&&window.ScrollTrigger);
+if(hasGsap)gsap.registerPlugin(ScrollTrigger);
+
+/* Lenis 平滑滚动 */
+let lenis=null;
+if(!reduced&&hasGsap&&typeof Lenis!=='undefined'){
+  lenis=new Lenis({duration:1.15,smoothWheel:true});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+}
+function scrollToEl(el){
+  if(lenis)lenis.scrollTo(el,{offset:-60,duration:1.4});
+  else el.scrollIntoView({behavior:'smooth'});
+}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=$(a.getAttribute('href'));if(!t)return;
+  e.preventDefault();closeMnav();scrollToEl(t);
+}));
+
+/* ===== 预加载 ===== */
+const loader=$('#loader');
+document.body.style.overflow='hidden';
+function releaseLoader(){
+  document.body.style.overflow='';
+  if(hasGsap)ScrollTrigger.refresh();
+}
+if(hasGsap&&!reduced){
+  /* 计时器驱动进度：不依赖 rAF / 动画库，任何环境下都不会卡住 */
+  const pctEl=$('#loadPct'),barEl=$('#loader .l-bar i'),t0=performance.now();
+  const iv=setInterval(()=>{
+    const p=Math.min(100,Math.round((performance.now()-t0)/12));
+    pctEl.textContent=p;barEl.style.transform='scaleX('+(p/100)+')';
+    if(p>=100){
+      clearInterval(iv);
+      loader.classList.add('done');
+      setTimeout(()=>{loader.remove();releaseLoader();},850);
+      heroIntro();
+    }
+  },40);
+}else{
+  $('#loadPct').textContent='100';
+  loader.classList.add('done');
+  setTimeout(()=>{loader.remove();releaseLoader();},850);
+}
+function heroIntro(){
+  if(!hasGsap)return;
+  const tl=gsap.timeline({delay:.55});
+  tl.from('.hero-mark h1',{yPercent:60,opacity:0,duration:1.2,ease:'power4.out'})
+    .from('.hero-top p,.hero-cta',{y:26,opacity:0,stagger:.12,duration:.9,ease:'power3.out'},'-=.7')
+    .from('.hero-svc,.hero-foot',{opacity:0,y:16,duration:.8},'-=.5')
+    .from('nav .n-in > *',{y:-16,opacity:0,stagger:.08,duration:.7},'-=.8')
+    .from('.cross',{scale:0,opacity:0,stagger:.08,duration:.5,ease:'back.out(2)'},'-=.6');
+}
+
+/* ===== 导航状态 ===== */
+const nav=$('#nav'),hero=$('#home');
+if(hasGsap){
+  ScrollTrigger.create({trigger:hero,start:'bottom-=80 top',
+    onEnter:()=>nav.classList.add('light'),onLeaveBack:()=>nav.classList.remove('light')});
+}else{
+  const onScr=()=>nav.classList.toggle('light',scrollY>hero.offsetHeight-80);
+  addEventListener('scroll',onScr,{passive:true});onScr();
+}
+/* 移动端菜单 */
+const mnav=$('#mnav'),burger=$('#burger');let mOpen=false;
+function closeMnav(){mOpen=false;mnav.classList.remove('open');}
+burger.addEventListener('click',()=>{mOpen=!mOpen;mnav.classList.toggle('open',mOpen);});
+
+/* ===== 时钟 ===== */
+function tick(){const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+tick();setInterval(tick,10000);
+
+/* ===== HERO 视差 ===== */
+if(!reduced&&hasGsap){
+  gsap.to('.hero-img',{yPercent:10,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-mark h1',{yPercent:-24,opacity:.25,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  if(!touch){
+    const qx=gsap.quickTo('.hero-img','x',{duration:.9,ease:'power3.out'});
+    hero.addEventListener('mousemove',e=>{qx((e.clientX/innerWidth-.5)*-22);});
+  }
+}
+
+/* ===== 通用滚动显现 ===== */
+if(!reduced&&hasGsap){
+  $$('[data-reveal]').forEach(el=>{
+    gsap.from(el,{y:44,opacity:0,duration:1,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  $$('.a-img img,.sv-img img,.q-img img').forEach(img=>{
+    gsap.fromTo(img,{yPercent:-9},{yPercent:9,ease:'none',
+      scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+}
+
+/* ===== 作品堆叠卡 ===== */
+const cards=$$('.stack-card');
+if(!reduced&&hasGsap){
+  cards.forEach((card,i)=>{
+    if(i===cards.length-1)return;
+    gsap.to(card,{scale:.94-i*.008,filter:'brightness(.6)',ease:'none',
+      scrollTrigger:{trigger:cards[i+1],start:'top bottom-=120',end:'top top+=140',scrub:true}});
+  });
+}
+
+/* ===== 数字滚动 ===== */
+$$('.count').forEach(el=>{
+  const to=+el.dataset.to;
+  if(!hasGsap){el.textContent=to;return;}
+  ScrollTrigger.create({trigger:el,start:'top 88%',once:true,
+    onEnter:()=>gsap.to(el,{innerText:to,duration:1.6,ease:'power2.out',snap:{innerText:1},
+      onUpdate:function(){el.textContent=Math.round(+el.textContent);}})});
+});
+
+/* ===== 画廊筛选 ===== */
+const gItems=$$('.g-item');
+$('#filters').addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  $$('#filters button').forEach(b=>b.classList.toggle('on',b===btn));
+  const f=btn.dataset.f;
+  gItems.forEach(it=>{
+    const show=f==='all'||it.dataset.cat===f;
+    it.classList.toggle('hide',!show);
+  });
+  if(!reduced&&hasGsap)gsap.from('.g-item:not(.hide)',{opacity:0,y:24,stagger:.03,duration:.5,ease:'power2.out',clearProps:'opacity,transform'});
+  if(hasGsap)ScrollTrigger.refresh();
+});
+if(!reduced&&hasGsap){
+  gItems.forEach(it=>{
+    gsap.from(it,{opacity:0,y:36,duration:.8,ease:'power3.out',
+      scrollTrigger:{trigger:it,start:'top 92%'}});
+  });
+}
+
+/* ===== FAQ ===== */
+$$('.f-item .f-q').forEach(q=>q.addEventListener('click',()=>{
+  const item=q.parentElement,open=item.classList.contains('open');
+  $$('.f-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}));
+
+/* ===== 项目弹层 ===== */
+const modal=$('#modal'),mPanel=$('#mPanel'),mBody=$('#mBody');
+const order=$$('#projectData article').map(a=>a.dataset.project);
+let cur=null;
+function openProject(slug){
+  const src=$('#projectData article[data-project="'+slug+'"]');
+  if(!src)return;
+  cur=slug;
+  mBody.innerHTML=src.innerHTML;
+  mPanel.scrollTop=0;
+  modal.classList.remove('closing');
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';if(lenis)lenis.stop();
+  if(hasGsap){
+    gsap.fromTo('#mBg',{opacity:0},{opacity:1,duration:.4});
+    gsap.fromTo(mPanel,{xPercent:100},{xPercent:0,duration:.7,ease:'power4.out'});
+    gsap.from(mBody.children,{y:30,opacity:0,stagger:.07,duration:.6,delay:.25,ease:'power3.out'});
+  }
+}
+function closeProject(){
+  if(lenis)lenis.start();
+  if(hasGsap){
+    gsap.to(mPanel,{xPercent:100,duration:.5,ease:'power3.in'});
+    gsap.to('#mBg',{opacity:0,duration:.45,onComplete:()=>{
+      modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }});
+  }else{
+    modal.classList.add('closing');
+    setTimeout(()=>{
+      modal.classList.remove('open','closing');modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    },480);
+  }
+}
+function step(d){
+  const i=order.indexOf(cur);
+  const n=order[(i+d+order.length)%order.length];
+  if(hasGsap){
+    gsap.to(mBody,{opacity:0,y:14,duration:.22,onComplete:()=>{
+      openProject(n);gsap.set(mBody,{opacity:1,y:0});
+    }});
+  }else openProject(n);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-project]');
+  if(t&&!e.target.closest('#modal'))openProject(t.dataset.project);
+});
+$('#mClose').addEventListener('click',closeProject);
+$('#mBg').addEventListener('click',closeProject);
+$('#mPrev').addEventListener('click',()=>step(-1));
+$('#mNext').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('open'))return;
+  if(e.key==='Escape')closeProject();
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+});
+
+/* ===== 自定义光标 ===== */
+if(!touch&&hasGsap){
+  const cur$= $('#cursor');
+  const cx=gsap.quickTo(cur$,'x',{duration:.35,ease:'power3.out'}),
+        cy=gsap.quickTo(cur$,'y',{duration:.35,ease:'power3.out'});
+  gsap.set(cur$,{xPercent:-50,yPercent:-50});
+  addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY);});
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('[data-cursor="view"]'))cur$.classList.add('view');
+    else if(e.target.closest('a,button'))cur$.classList.add('mini');
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target.closest('[data-cursor="view"]'))cur$.classList.remove('view');
+    if(e.target.closest('a,button'))cur$.classList.remove('mini');
+  });
+}else{
+  const c=$('#cursor');if(c)c.style.display='none';
+}
+
+/* ===== 磁性按钮 ===== */
+if(!touch&&!reduced&&hasGsap){
+  $$('[data-magnet]').forEach(btn=>{
+    const bx=gsap.quickTo(btn,'x',{duration:.4,ease:'power3.out'}),
+          by=gsap.quickTo(btn,'y',{duration:.4,ease:'power3.out'});
+    btn.addEventListener('mousemove',e=>{
+      const r=btn.getBoundingClientRect();
+      bx((e.clientX-r.left-r.width/2)*.3);by((e.clientY-r.top-r.height/2)*.4);
+    });
+    btn.addEventListener('mouseleave',()=>{bx(0);by(0);});
+  });
+}
+addEventListener('load',()=>{if(hasGsap)ScrollTrigger.refresh();});
+}
+if(window.__libsDone)__bootApp();
+</script>
+</body>
+</html>
